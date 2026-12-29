@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>堪炉数字书房 · KANLU PRESS</title>
+  <meta name="description" content="堪炉数字书房（KANLU PRESS）——写字、读书，顺手做几件安静趁手的纯本地数字文具。" />
+  <meta name="theme-color" content="#F5F1E8" id="theme-color-meta" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23213342'/%3E%3Crect x='8' y='8' width='48' height='48' rx='4' fill='none' stroke='%23C89646' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='serif' font-size='28' font-weight='600' fill='%23F5F0E7'%3E%E7%82%89%3C/text%3E%3Cpolygon points='45,44 51,44 48,49' fill='%23A8322A'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #F5F1E8;
+      --bg-card: #FAF7F0;
+      --bg-subtle: #EDE7DA;
+      --ink: #2B2B28;
+      --ink-soft: #5C5850;
+      --ink-muted: #888276;
+      --rule: #D6CEBF;
+      --rule-strong: #2B2B28;
+      --blue: #213342;
+      --gold: #B8862D;
+      --gold-soft: rgba(184, 134, 45, 0.12);
+      --cinnabar: #A8322A;
+      --cinnabar-soft: rgba(168, 50, 42, 0.10);
+      --terracotta: #B85A3A;
+      --slate: #4A5256;
+      --btn-bg: #213342;
+      --btn-ink: #F5F1E8;
+      --btn-hover: #182631;
+      --shadow: 0 2px 10px rgba(43, 43, 40, 0.04);
+      --serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="night"] {
+      --bg: #1B1D1E;
+      --bg-card: #232628;
+      --bg-subtle: #2A2E30;
+      --ink: #E5DFD3;
+      --ink-soft: #B5AEA2;
+      --ink-muted: #847E73;
+      --rule: #383C3E;
+      --rule-strong: #C89646;
+      --blue: #7FA0BA;
+      --gold: #D4A653;
+      --gold-soft: rgba(212, 166, 83, 0.14);
+      --cinnabar: #CF5B52;
+      --cinnabar-soft: rgba(207, 91, 82, 0.15);
+      --terracotta: #D17B5C;
+      --slate: #9AA5AA;
+      --btn-bg: #C89646;
+      --btn-ink: #1B1D1E;
+      --btn-hover: #D8AB5E;
+      --shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.75;
+      min-height: 100vh;
+      transition: background-color 0.28s ease, color 0.28s ease;
+      background-image: radial-gradient(rgba(136, 130, 118, 0.08) 0.6px, transparent 0.6px);
+      background-size: 18px 18px;
+    }
+
+    .wx-tip {
+      display: none;
+      background: var(--blue);
+      color: #F5F1E8;
+      font-size: 12.5px;
+      padding: 9px 16px;
+      text-align: center;
+      line-height: 1.5;
+      border-bottom: 2px solid var(--gold);
+    }
+    [data-theme="night"] .wx-tip {
+      background: #283642;
+      color: #EFE9DC;
+    }
+    .wx-tip.show {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .wx-tip button {
+      background: transparent;
+      border: 1px solid rgba(245, 241, 232, 0.45);
+      color: inherit;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 2px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+
+    @media (min-width: 720px) {
+      .page {
+        padding: 44px 36px 72px;
+      }
+    }
+
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--rule-strong);
+      position: relative;
+    }
+    .masthead::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -5px;
+      height: 1px;
+      background: var(--rule);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-icon-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: 6px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid var(--rule);
+      background: #213342;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .brand-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .brand-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: #F5F0E7;
+      position: relative;
+    }
+    .brand-fallback::after {
+      content: "";
+      position: absolute;
+      right: 5px;
+      bottom: 5px;
+      width: 0;
+      height: 0;
+      border-left: 3.5px solid transparent;
+      border-right: 3.5px solid transparent;
+      border-top: 5px solid #A8322A;
+    }
+    .brand-icon-wrap.is-fallback img {
+      display: none;
+    }
+    .brand-icon-wrap.is-fallback .brand-fallback {
+      display: flex;
+    }
+
+    .brand-text h1 {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      line-height: 1.25;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .brand-tri {
+      display: inline-block;
+      width: 0;
+      height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 6px solid var(--cinnabar);
+      vertical-align: 1px;
+    }
+    .brand-sub {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .mast-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .issue-tag {
+      display: none;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+    }
+    @media (min-width: 600px) {
+      .issue-tag {
+        display: inline-block;
+      }
+    }
+
+    .theme-btn {
+      appearance: none;
+      background: var(--bg-subtle);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      padding: 6px 12px;
+      border-radius: 3px;
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .theme-btn:hover {
+      border-color: var(--gold);
+    }
+    .theme-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: inline-block;
+    }
+
+    .hero {
+      padding: 36px 0 32px;
+      border-bottom: 1px solid var(--rule);
+    }
+    @media (min-width: 720px) {
+      .hero {
+        padding: 48px 0 40px;
+      }
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: var(--cinnabar);
+      display: inline-block;
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(24px, 4.4vw, 34px);
+      font-weight: 700;
+      line-height: 1.42;
+      letter-spacing: 0.03em;
+      max-width: 24em;
+      margin-bottom: 16px;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      color: var(--ink-soft);
+      max-width: 38em;
+      line-height: 1.85;
+    }
+
+    .principles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--rule);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .principles span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .principles span::before {
+      content: "■";
+      font-size: 7px;
+      color: var(--gold);
+    }
+
+    .section {
+      padding: 34px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title::before {
+      content: "";
+      width: 3px;
+      height: 16px;
+      background: var(--blue);
+      display: inline-block;
+    }
+    .section-en {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 720px) {
+      .tools-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+      .tool-card.featured {
+        grid-column: span 2;
+      }
+    }
+
+    .tool-card {
+      background: var(--bg-card);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 22px 22px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .tool-card.featured {
+      border-top: 3px solid var(--blue);
+    }
+    .tool-card.featured:hover {
+      border-color: var(--gold);
+      border-top-color: var(--blue);
+    }
+    .tool-card.upcoming {
+      background: transparent;
+      border-style: dashed;
+      box-shadow: none;
+      opacity: 0.86;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .card-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+    }
+    .badge {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      padding: 2px 8px;
+      border-radius: 2px;
+    }
+    .badge-live {
+      background: var(--cinnabar-soft);
+      color: var(--cinnabar);
+      font-weight: 600;
+    }
+    .badge-soon {
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+    }
+
+    .card-title {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .card-title-en {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--ink-muted);
+      letter-spacing: 0.1em;
+    }
+
+    .card-desc {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      margin-top: 8px;
+      line-height: 1.8;
+    }
+
+    .feature-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 16px;
+    }
+    .feature-tags span {
+      font-size: 12px;
+      color: var(--ink-soft);
+      background: var(--bg-subtle);
+      padding: 3px 9px;
+      border-radius: 2px;
+      border: 1px solid var(--rule);
+    }
+
+    .card-actions {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 9px 18px;
+      border-radius: 3px;
+      border: 1px solid transparent;
+      transition: background-color 0.2s ease;
+    }
+    .btn-primary:hover {
+      background: var(--btn-hover);
+    }
+
+    .btn-ghost {
+      appearance: none;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      font-family: var(--sans);
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      background: var(--bg-subtle);
+    }
+
+    .url-code {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .upcoming-note {
+      margin-top: 14px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .quad-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .quad-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+    }
+
+    .quad-item {
+      background: var(--bg-card);
+      border: 1px solid var(--rule);
+      border-top-width: 2.5px;
+      border-radius: 3px;
+      padding: 15px 14px;
+    }
+    .quad-ju { border-top-color: #213342; }
+    .quad-ren { border-top-color: #B85A3A; }
+    .quad-wu { border-top-color: #B8862D; }
+    .quad-jing { border-top-color: #4A5256; }
+    [data-theme="night"] .quad-ju { border-top-color: #7FA0BA; }
+    [data-theme="night"] .quad-ren { border-top-color: #D17B5C; }
+    [data-theme="night"] .quad-wu { border-top-color: #D4A653; }
+    [data-theme="night"] .quad-jing { border-top-color: #9AA5AA; }
+
+    .quad-name {
+      font-family: var(--serif);
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .quad-char {
+      font-size: 12px;
+      padding: 1px 5px;
+      border-radius: 2px;
+      background: var(--bg-subtle);
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+    .quad-desc {
+      font-size: 12.8px;
+      color: var(--ink-soft);
+      line-height: 1.65;
+    }
+
+    .contact-box {
+      background: var(--bg-card);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 24px 22px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+    @media (min-width: 680px) {
+      .contact-box {
+        grid-template-columns: 1.45fr 1fr;
+        padding: 28px 28px;
+      }
+    }
+
+    .contact-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+    .contact-text {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      line-height: 1.85;
+      margin-bottom: 14px;
+    }
+    .contact-hint {
+      font-size: 13px;
+      color: var(--ink-muted);
+      background: var(--bg-subtle);
+      border-left: 2.5px solid var(--gold);
+      padding: 9px 12px;
+      margin-bottom: 18px;
+      line-height: 1.65;
+    }
+
+    .qr-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--rule);
+      background: var(--bg);
+      border-radius: 4px;
+      padding: 18px;
+      text-align: center;
+    }
+    .qr-panel img {
+      width: 148px;
+      height: 148px;
+      object-fit: contain;
+      border-radius: 2px;
+      background: #FFFFFF;
+      padding: 6px;
+      border: 1px solid var(--rule);
+      display: block;
+    }
+    .qr-caption {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .qr-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 8px;
+      width: 100%;
+    }
+    .qr-panel.is-fallback img,
+    .qr-panel.is-fallback .qr-img-caption {
+      display: none;
+    }
+    .qr-panel.is-fallback .qr-fallback {
+      display: flex;
+    }
+    .seal-box {
+      width: 72px;
+      height: 72px;
+      border: 2px solid var(--cinnabar);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--cinnabar);
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+      background: var(--cinnabar-soft);
+    }
+    .qr-fallback-name {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+    .qr-fallback-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .footer {
+      padding-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .footer-brand {
+      font-family: var(--mono);
+      letter-spacing: 0.12em;
+    }
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(16px);
+      background: #213342;
+      color: #F5F1E8;
+      font-size: 13px;
+      padding: 9px 18px;
+      border-radius: 3px;
+      border-bottom: 2px solid #C89646;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 99;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="wx-tip" id="wx-tip">
+    <span>如使用《日课志》长期记录，建议点右上角「在浏览器打开」并添加到桌面，避免微信清理缓存。</span>
+    <button type="button" id="wx-close">知道了</button>
+  </div>
+
+  <div class="page">
+    <header class="masthead">
+      <a class="brand" href="/">
+        <div class="brand-icon-wrap" id="brand-icon-wrap">
+          <img src="icon.png" alt="堪炉数字书房" onerror="document.getElementById('brand-icon-wrap').classList.add('is-fallback')" />
+          <div class="brand-fallback" aria-hidden="true">炉</div>
+        </div>
+        <div class="brand-text">
+          <h1>堪炉数字书房<span class="brand-tri" aria-hidden="true"></span></h1>
+          <div class="brand-sub">KANLU PRESS · DIGITAL STUDY</div>
+        </div>
+      </a>
+
+      <div class="mast-right">
+        <span class="issue-tag">EST. 2026 · VOL. 01</span>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="切换阅读模式">
+          <span class="theme-dot"></span>
+          <span id="theme-label">松烟夜读</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">INDEX · 案头小具与纸页之间</div>
+      <h2 class="hero-title">写字、读书，顺手做几件安静趁手的数字文具。</h2>
+      <p class="hero-desc">
+        这里不卖焦虑，也不做臃肿软件。所有工具都是日常看书、写稿时为自己顺手打磨的小物件——无广告、免注册、断网可用，数据只留在你自己的设备里。既然挂出来了，便留一扇门给同好自取。
+      </p>
+      <div class="principles">
+        <span>100% 浏览器本地存储</span>
+        <span>零广告 · 零账号注册</span>
+        <span>旧刊纸护眼 · 松烟夜读</span>
+        <span>支持离线添加到主屏幕</span>
+      </div>
+    </section>
+
+    <section class="section" id="tools">
+      <div class="section-head">
+        <h3 class="section-title">案头工具架</h3>
+        <span class="section-en">DIGITAL TOOLKIT</span>
+      </div>
+
+      <div class="tools-grid">
+        <article class="tool-card featured">
+          <div>
+            <div class="card-top">
+              <span class="card-num">NO. 01</span>
+              <span class="badge badge-live">LIVE · 已上线</span>
+            </div>
+            <h4 class="card-title">
+              《日课志》
+              <span class="card-title-en">RIKEZHI · 阅读计时与灵感手账</span>
+            </h4>
+            <p class="card-desc">
+              为每天看书一小时准备的旧刊纸阅读手账。支持锁屏不丢秒计时与快捷补录、防焦虑「休假免签」印章、4 格可自由改名的灵感标签，以及一键导出 1080×1440 杂志风日签与 Markdown 笔记。手机竖屏顺手记，折叠屏与 iPad 横屏自动切换杂志对开双栏。
+            </p>
+            <div class="feature-tags">
+              <span>旧刊纸五色 &amp; 松烟夜读</span>
+              <span>休假免签不断签</span>
+              <span>4 格自定义标签</span>
+              <span>一键日签 / JSON 备份</span>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <div class="btn-group">
+              <a class="btn-primary" href="https://read.kanlupress.com" target="_blank" rel="noopener">
+                打开《日课志》 →
+              </a>
+              <button type="button" class="btn-ghost" data-copy="https://read.kanlupress.com" data-msg="已复制网址，请粘贴到 Safari 或系统浏览器打开">
+                复制网址
+              </button>
+            </div>
+            <span class="url-code">read.kanlupress.com</span>
+          </div>
+        </article>
+
+        <article class="tool-card upcoming">
+          <div>
+            <div class="card-top">
+              <span class="card-num">NO. 02</span>
+              <span class="badge badge-soon">IN PROGRESS · 打磨中</span>
+            </div>
+            <h4 class="card-title">
+              案头专注钟
+              <span class="card-title-en">DESK CLOCK</span>
+            </h4>
+            <p class="card-desc">
+              给折叠屏和旧 iPad 准备的极简桌面摆件，旧杂志字型配克制计时，翻纸质书时把手机反扣在桌角。
+            </p>
+          </div>
+          <div class="upcoming-note">clock.kanlupress.com · 预留</div>
+        </article>
+
+        <article class="tool-card upcoming">
+          <div>
+            <div class="card-top">
+              <span class="card-num">NO. 03</span>
+              <span class="badge badge-soon">PLANNED · 规划中</span>
+            </div>
+            <h4 class="card-title">
+              纸页摘录卡
+              <span class="card-title-en">EXCERPT CARD</span>
+            </h4>
+            <p class="card-desc">
+              把读到心里去的几句话，直接排成干净耐看的旧刊纸卡片长图，留作书摘或发给朋友。
+            </p>
+          </div>
+          <div class="upcoming-note">card.kanlupress.com · 预留</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="writing">
+      <div class="section-head">
+        <h3 class="section-title">文字与四个抽屉</h3>
+        <span class="section-en">THE CRUCIBLE · COLUMNS</span>
+      </div>
+
+      <div class="quad-grid">
+        <div class="quad-item quad-ju">
+          <div class="quad-name"><span class="quad-char">局</span>帝国旧账</div>
+          <p class="quad-desc">从账本、白银与制度的针脚里，看大时代的真实来龙去脉。</p>
+        </div>
+        <div class="quad-item quad-ren">
+          <div class="quad-name"><span class="quad-char">人</span>观澜知止</div>
+          <p class="quad-desc">不站高处评判，回到灶台、饭碗与具体处境里看古人浮沉。</p>
+        </div>
+        <div class="quad-item quad-wu">
+          <div class="quad-name"><span class="quad-char">物</span>堪炉词典</div>
+          <p class="quad-desc">旧物、器用与书页缝隙里被遗忘的生活细节。</p>
+        </div>
+        <div class="quad-item quad-jing">
+          <div class="quad-name"><span class="quad-char">境</span>堪炉夜话</div>
+          <p class="quad-desc">灯下随感、读书闲笔，以及几句实在大白话。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" style="border-bottom: none; padding-bottom: 12px;">
+      <div class="section-head">
+        <h3 class="section-title">主阵地与联络</h3>
+        <span class="section-en">DISPATCH &amp; FEEDBACK</span>
+      </div>
+
+      <div class="contact-box">
+        <div>
+          <h4 class="contact-title">微信公众号「堪炉」</h4>
+          <p class="contact-text">
+            所有长文与灯下随笔都在公众号发布。不追热点，一周一两篇，图个清静耐读。如果你在使用《日课志》时有顺手的改进想法，也可以直接在公众号后台发消息告诉我。
+          </p>
+          <div class="contact-hint">
+            微信搜一搜「堪炉」，关注后后台回复 <strong>日课志</strong>，可随时获取添加到主屏幕指引与版本更新提醒。
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn-primary" data-copy="堪炉" data-msg="已复制公众号名「堪炉」，可去微信搜一搜关注">
+              复制公众号名「堪炉」
+            </button>
+          </div>
+        </div>
+
+        <div class="qr-panel" id="qr-panel">
+          <img src="qrcode.png" alt="微信公众号 堪炉 二维码" onerror="document.getElementById('qr-panel').classList.add('is-fallback')" />
+          <div class="qr-caption qr-img-caption">微信扫码 · 关注公众号「堪炉」</div>
+
+          <div class="qr-fallback" aria-label="微信搜一搜 堪炉">
+            <div class="seal-box">堪炉</div>
+            <div class="qr-fallback-name">微信搜一搜 · 堪炉</div>
+            <div class="qr-fallback-sub">KANLU · THE CRUCIBLE</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-brand">KANLU PRESS · 堪炉数字书房</div>
+      <div class="footer-meta">
+        <span>纯静态页面</span>
+        <span>零追踪 · 零 Cookie</span>
+        <span>© 2026</span>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var toggleBtn = document.getElementById('theme-toggle');
+      var themeLabel = document.getElementById('theme-label');
+      var themeMeta = document.getElementById('theme-color-meta');
+      var saved = null;
+      try { saved = localStorage.getItem('kanlu_home_theme'); } catch (e) {}
+
+      function applyTheme(mode) {
+        if (mode === 'night') {
+          root.setAttribute('data-theme', 'night');
+          themeLabel.textContent = '旧刊纸';
+          themeMeta.setAttribute('content', '#1B1D1E');
+        } else {
+          root.removeAttribute('data-theme');
+          themeLabel.textContent = '松烟夜读';
+          themeMeta.setAttribute('content', '#F5F1E8');
+        }
+      }
+
+      if (saved === 'night' || saved === 'day') {
+        applyTheme(saved);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        applyTheme('night');
+      } else {
+        applyTheme('day');
+      }
+
+      toggleBtn.addEventListener('click', function () {
+        var isNight = root.getAttribute('data-theme') === 'night';
+        var next = isNight ? 'day' : 'night';
+        applyTheme(next);
+        try { localStorage.setItem('kanlu_home_theme', next); } catch (e) {}
+      });
+
+      var ua = navigator.userAgent || '';
+      if (/MicroMessenger/i.test(ua)) {
+        var wxTip = document.getElementById('wx-tip');
+        wxTip.classList.add('show');
+        document.getElementById('wx-close').addEventListener('click', function () {
+          wxTip.classList.remove('show');
+        });
+      }
+
+      var toastTimer = null;
+      var toast = document.getElementById('toast');
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 2400);
+      }
+
+      function copyText(text, msg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(msg);
+          }).catch(function () {
+            fallbackCopy(text, msg);
+          });
+        } else {
+          fallbackCopy(text, msg);
+        }
+      }
+
+      function fallbackCopy(text, msg) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(msg);
+        } catch (e) {
+          showToast('请手动长按复制：' + text);
+        }
+        document.body.removeChild(ta);
+      }
+
+      var copyBtns = document.querySelectorAll('[data-copy]');
+      for (var i = 0; i < copyBtns.length; i++) {
+        copyBtns[i].addEventListener('click', function () {
+          copyText(this.getAttribute('data-copy'), this.getAttribute('data-msg'));
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
