@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>堪炉 · 全欧洲底牌交互图鉴（血统与宗教）</title>
+  <style>
+    :root {
+      --paper: #F7F5F0;
+      --paper-card: #FFFFFF;
+      --ocean: #DCE5EC;
+      --land-bg: #E7E3DA;
+      --land-bg-stroke: #D5D0C4;
+      --ink: #2B2B28;
+      --muted: #6E7363;
+      --line: rgba(138, 143, 126, 0.32);
+      --accent: #A8322A;
+      --accent-soft: rgba(168, 50, 42, 0.09);
+
+      /* 低饱和杂志风 · 血统族群色板 */
+      --c-latin: #C9886B;
+      --c-germanic: #6B8BA4;
+      --c-slavic: #7E9A7A;
+      --c-celtic: #9D80A6;
+      --c-baltic: #CBB06A;
+      --c-uralic: #C06C68;
+      --c-paleo: #6FA3A0;
+
+      /* 低饱和杂志风 · 宗教断层色板 */
+      --r-catholic: #CC9958;
+      --r-protestant: #5E839E;
+      --r-orthodox: #B8655E;
+      --r-islam: #6F9B7B;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Standalone page framing */
+    body {
+      padding: 18px 14px 26px 14px;
+    }
+
+    /* Auto-detected iframe pure embed mode: zero outer chrome & zero scrollbars */
+    body.is-embed {
+      padding: 0;
+      background-color: transparent;
+      overflow: hidden;
+    }
+
+    .kanlu-shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid #D8DEE3;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(43, 43, 40, 0.06);
+    }
+
+    body.is-embed .kanlu-shell {
+      max-width: 100%;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    /* Minimal magazine top bar */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 12px;
+      padding: 11px 14px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .bar-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .kicker-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .seg-switch {
+      display: inline-flex;
+      background: rgba(138, 143, 126, 0.14);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid rgba(138, 143, 126, 0.22);
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #4F5447;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .seg-btn.active {
+      background: var(--ink);
+      color: #F7F5F0;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+    }
+
+    .bar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .schism-toggle {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(168, 50, 42, 0.34);
+      background: rgba(255, 255, 255, 0.65);
+      color: #6B3935;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .schism-toggle .dash-dot {
+      width: 12px;
+      height: 0;
+      border-top: 2px dashed var(--accent);
+      display: inline-block;
+    }
+
+    .schism-toggle.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .schism-toggle.active .dash-dot {
+      border-top-color: #FFFFFF;
+    }
+
+    .fullscreen-link {
+      display: none;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 4px 8px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    body.is-embed .fullscreen-link {
+      display: inline-flex;
+    }
+
+    .fullscreen-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Map canvas */
+    .map-stage {
+      position: relative;
+      width: 100%;
+      background: var(--ocean);
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+
+    svg.europe-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .graticule {
+      fill: none;
+      stroke: rgba(74, 98, 118, 0.16);
+      stroke-width: 0.7;
+    }
+
+    .bg-land {
+      fill: var(--land-bg);
+      stroke: var(--land-bg-stroke);
+      stroke-width: 0.75;
+      pointer-events: none;
+    }
+
+    .country {
+      stroke: #F7F5F0;
+      stroke-width: 0.95;
+      stroke-linejoin: round;
+      cursor: pointer;
+      transition: opacity 0.18s ease, stroke 0.15s ease, stroke-width 0.15s ease, filter 0.15s ease;
+      outline: none;
+    }
+
+    .country:hover,
+    .country:focus-visible {
+      stroke: #2B2B28;
+      stroke-width: 1.7;
+      filter: brightness(1.05);
+    }
+
+    .country.is-selected {
+      stroke: #2B2B28;
+      stroke-width: 2.1;
+      filter: brightness(1.06);
+    }
+
+    .country.is-dimmed {
+      opacity: 0.22;
+    }
+
+    .sea-label {
+      font-size: 11px;
+      font-weight: 500;
+      fill: #647D92;
+      letter-spacing: 3px;
+      text-anchor: middle;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    .leader-line {
+      stroke: rgba(43, 43, 40, 0.45);
+      stroke-width: 0.75;
+      pointer-events: none;
+    }
+
+    .leader-dot {
+      fill: rgba(43, 43, 40, 0.55);
+      pointer-events: none;
+    }
+
+    .map-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      fill: #242420;
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+      paint-order: stroke;
+      stroke: rgba(247, 245, 240, 0.88);
+      stroke-width: 2.8px;
+      stroke-linejoin: round;
+      transition: opacity 0.18s ease;
+    }
+
+    .map-label-sm {
+      font-size: 9px;
+      font-weight: 600;
+      stroke-width: 2.4px;
+    }
+
+    .map-label.is-dimmed {
+      opacity: 0.28;
+    }
+
+    /* 1054 Great Schism line */
+    .schism-group {
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .schism-group.is-hidden {
+      opacity: 0;
+    }
+
+    .schism-halo {
+      fill: none;
+      stroke: rgba(247, 245, 240, 0.88);
+      stroke-width: 5.2;
+      stroke-linecap: round;
+    }
+
+    .schism-line {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      stroke-dasharray: 7 4.5;
+      stroke-linecap: round;
+    }
+
+    .schism-badge-bg {
+      fill: #FFFFFF;
+      stroke: var(--accent);
+      stroke-width: 1;
+      opacity: 0.94;
+    }
+
+    .schism-badge-text {
+      font-size: 9.8px;
+      font-weight: 700;
+      fill: var(--accent);
+      text-anchor: middle;
+      dominant-baseline: central;
+      letter-spacing: 0.5px;
+    }
+
+    /* Live Country Detail Strip (Zero-Overlap for Mobile, iPad, Desktop) */
+    .detail-panel {
+      background: var(--paper-card);
+      border-bottom: 1px solid var(--line);
+      padding: 11px 14px;
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+    }
+
+    .detail-idle {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+
+    .idle-hint {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .idle-hint strong {
+      color: var(--ink);
+    }
+
+    .quick-picks {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .quick-label {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .quick-chip {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .quick-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .detail-active {
+      width: 100%;
+      display: none;
+      border-left: 3px solid var(--accent);
+      padding-left: 11px;
+    }
+
+    .detail-active.show {
+      display: block;
+    }
+
+    .detail-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      margin-bottom: 6px;
+    }
+
+    .detail-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 9px;
+    }
+
+    .detail-name {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .detail-en {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .detail-block {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+
+    .detail-close {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--muted);
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .detail-close:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px 12px;
+      margin-bottom: 6px;
+    }
+
+    .detail-field {
+      font-size: 12px;
+      line-height: 1.5;
+      color: #41453A;
+    }
+
+    .detail-field span.lbl {
+      color: var(--muted);
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    .detail-note {
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    /* Bottom Legend Bar */
+    .legend-bar {
+      padding: 11px 14px 13px 14px;
+      background: var(--paper);
+    }
+
+    .legend-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .legend-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--muted);
+    }
+
+    .legend-reset {
+      display: none;
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+      font-family: inherit;
+    }
+
+    .legend-reset.show {
+      display: inline-block;
+    }
+
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+    }
+
+    .legend-chip {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 4px;
+      border: 1px solid rgba(138, 143, 126, 0.28);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .legend-chip:hover {
+      border-color: var(--ink);
+      background: #FFFFFF;
+    }
+
+    .legend-chip.is-active {
+      border-color: var(--accent);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 1px var(--accent);
+      font-weight: 600;
+    }
+
+    .swatch {
+      width: 14px;
+      height: 11px;
+      border-radius: 2px;
+      border: 1px solid rgba(43, 43, 40, 0.22);
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    /* Standalone footer credit */
+    .standalone-foot {
+      max-width: 860px;
+      margin: 10px auto 0 auto;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      letter-spacing: 0.6px;
+    }
+
+    body.is-embed .standalone-foot {
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      .top-bar {
+        padding: 9px 10px;
+        gap: 8px;
+      }
+      .kicker {
+        font-size: 11px;
+        letter-spacing: 1px;
+      }
+      .seg-btn {
+        font-size: 12px;
+        padding: 4px 10px;
+      }
+      .schism-toggle {
+        font-size: 11.5px;
+        padding: 4px 9px;
+      }
+      .detail-panel {
+        padding: 10px 11px;
+      }
+      .detail-grid {
+        grid-template-columns: 1fr;
+        gap: 3px;
+      }
+      .legend-bar {
+        padding: 9px 11px 11px 11px;
+      }
+      .legend-chip {
+        font-size: 11.5px;
+        padding: 3px 7px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="kanlu-shell" id="kanluShell">
+    <header class="top-bar">
+      <div class="bar-left">
+        <span class="kicker"><span class="kicker-dot"></span>堪炉 · 欧洲底牌</span>
+        <div class="seg-switch" role="tablist" aria-label="地图视角切换">
+          <button class="seg-btn active" id="btnLineage" role="tab" aria-selected="true" data-mode="lineage">血统底盘</button>
+          <button class="seg-btn" id="btnReligion" role="tab" aria-selected="false" data-mode="religion">宗教断层</button>
+        </div>
+      </div>
+      <div class="bar-right">
+        <button class="schism-toggle" id="btnSchism" type="button" aria-pressed="false" title="显示或隐藏1054年东西教会分裂红线">
+          <span class="dash-dot"></span>1054红线
+        </button>
+        <a class="fullscreen-link" id="fullscreenLink" href="" target="_blank" rel="noopener">全屏 ↗</a>
+      </div>
+    </header>
+
+    <div class="map-stage">
+      <svg class="europe-svg" id="europeSvg" viewBox="0 0 960 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="全欧洲血统底盘与宗教断层交互地图">
+        <defs>
+          <clipPath id="map-clip">
+            <rect x="0" y="0" width="960" height="760"/>
+          </clipPath>
+
+          <!-- 血统模式 · 双色斜纹 -->
+          <pattern id="pat-mix_ger_cel" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="5" height="10" fill="#6B8BA4"/>
+            <rect x="5" width="5" height="10" fill="#9D80A6"/>
+          </pattern>
+          <pattern id="pat-mix_ger_lat" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="5" height="10" fill="#6B8BA4"/>
+            <rect x="5" width="5" height="10" fill="#C9886B"/>
+          </pattern>
+
+          <!-- 宗教模式 · 双色与三色斜纹 -->
+          <pattern id="pat-mix_prot_cath" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="5" height="10" fill="#5E839E"/>
+            <rect x="5" width="5" height="10" fill="#CC9958"/>
+          </pattern>
+          <pattern id="pat-mix_orth_cath" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="5" height="10" fill="#B8655E"/>
+            <rect x="5" width="5" height="10" fill="#CC9958"/>
+          </pattern>
+          <pattern id="pat-mix_bih_3" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="4" height="12" fill="#6F9B7B"/>
+            <rect x="4" width="4" height="12" fill="#B8655E"/>
+            <rect x="8" width="4" height="12" fill="#CC9958"/>
+          </pattern>
+        </defs>
+
+        <g clip-path="url(#map-clip)">
+          <rect x="0" y="0" width="960" height="760" fill="#DCE5EC"/>
+          <path class="graticule" d="M-24.5,510.1L1.4,523.2L27.8,535.5L54.5,547.1L81.5,557.9L108.9,567.9L136.5,577.2L164.5,585.8L192.6,593.6L221.0,600.6L249.6,606.8L278.4,612.3L307.3,617.0L336.3,620.9L365.5,624.0L394.7,626.3L424.0,627.9L453.3,628.7L482.7,628.7L512.0,627.9L541.3,626.3L570.5,624.0L599.7,620.9L628.7,617.0L657.6,612.3L686.4,606.8L715.0,600.6L743.4,593.6L771.5,585.8L799.5,577.2L827.1,567.9L854.5,557.9L881.5,547.1L908.2,535.5L934.6,523.2L960.5,510.1L986.1,496.4M-22.9,286.2L-3.1,299.8L17.1,312.8L37.7,325.2L58.8,337.0L80.2,348.2L101.9,358.8L124.0,368.7L146.4,378.0L169.1,386.7L192.0,394.7L215.2,402.0L238.6,408.7L262.2,414.7L286.0,420.1L309.9,424.8L334.0,428.9L358.2,432.2L382.5,434.9L406.9,437.0L431.3,438.3L455.8,439.0L480.2,439.0L504.7,438.3L529.1,437.0L553.5,434.9L577.8,432.2L602.0,428.9L626.1,424.8L650.0,420.1L673.8,414.7L697.4,408.7L720.8,402.0L744.0,394.7L766.9,386.7L789.6,378.0L812.0,368.7L834.1,358.8L855.8,348.2L877.2,337.0L898.3,325.2L918.9,312.8L939.1,299.8L958.9,286.2L978.3,272.0L997.1,257.2M73.1,115.2L87.8,126.5L103.0,137.4L118.4,147.8L134.3,157.7L150.5,167.1L166.9,176.0L183.7,184.5L200.7,192.4L218.0,199.9L235.6,206.8L253.4,213.2L271.3,219.1L289.5,224.5L307.8,229.4L326.3,233.7L344.9,237.5L363.7,240.7L382.5,243.4L401.4,245.6L420.4,247.2L439.4,248.3L458.5,248.8L477.5,248.8L496.6,248.3L515.6,247.2L534.6,245.6L553.5,243.4L572.3,240.7L591.1,237.5L609.7,233.7L628.2,229.4L646.5,224.5L664.7,219.1L682.6,213.2L700.4,206.8L718.0,199.9L735.3,192.4L752.3,184.5L769.1,176.0L785.5,167.1L801.7,157.7L817.6,147.8L833.0,137.4L848.2,126.5L862.9,115.2L877.3,103.5L891.2,91.3M197.3,-34.9L207.2,-26.9L217.4,-19.3L228.0,-12.0L238.7,-5.0L249.7,1.7L260.9,8.0L272.4,14.0L284.0,19.6L295.9,24.9L307.9,29.8L320.1,34.4L332.4,38.6L344.9,42.4L357.5,45.8L370.3,48.9L383.1,51.6L396.0,53.9L409.0,55.9L422.0,57.4L435.1,58.6L448.3,59.3L461.4,59.7L474.6,59.7L487.7,59.3L500.9,58.6L514.0,57.4L527.0,55.9L540.0,53.9L552.9,51.6L565.7,48.9L578.5,45.8L591.1,42.4L603.6,38.6L615.9,34.4L628.1,29.8L640.1,24.9L652.0,19.6L663.6,14.0L675.1,8.0L686.3,1.7L697.3,-5.0L708.0,-12.0L718.6,-19.3L728.8,-26.9L738.7,-34.9M-24.5,510.1L-8.6,475.3L7.7,440.6L24.4,406.0L41.4,371.5L58.8,337.0L76.5,302.8L94.5,268.6L112.8,234.6L131.5,200.8L150.5,167.1L169.7,133.6L189.3,100.3L209.1,67.2L229.3,34.3L249.7,1.7L270.4,-30.7M55.6,749.2L65.7,713.0L76.1,676.8L86.7,640.5L97.7,604.2L108.9,567.9L120.4,531.6L132.2,495.4L144.2,459.1L156.5,422.9L169.1,386.7L181.9,350.5L195.0,314.5L208.3,278.5L221.8,242.6L235.6,206.8L249.6,171.1L263.9,135.6L278.3,100.2L293.0,64.9L307.9,29.8L323.0,-5.1L338.3,-39.8M217.5,792.3L223.6,755.4L229.8,718.3L236.2,681.2L242.8,644.1L249.6,606.8L256.6,569.5L263.7,532.2L271.0,494.8L278.4,457.5L286.0,420.1L293.8,382.8L301.7,345.4L309.7,308.1L318.0,270.9L326.3,233.7L334.8,196.5L343.5,159.5L352.3,122.5L361.2,85.7L370.3,48.9L379.5,12.3L388.8,-24.2M386.0,776.6L388.1,739.2L390.3,701.7L392.5,664.0L394.7,626.3L397.0,588.6L399.4,550.7L401.9,512.8L404.3,474.9L406.9,437.0L409.5,399.0L412.1,361.0L414.8,323.1L417.6,285.1L420.4,247.2L423.3,209.4L426.2,171.5L429.1,133.8L432.1,96.1L435.1,58.6L438.2,21.1L441.4,-16.3M550.0,776.6L547.9,739.2L545.7,701.7L543.5,664.0L541.3,626.3L539.0,588.6L536.6,550.7L534.1,512.8L531.7,474.9L529.1,437.0L526.5,399.0L523.9,361.0L521.2,323.1L518.4,285.1L515.6,247.2L512.7,209.4L509.8,171.5L506.9,133.8L503.9,96.1L500.9,58.6L497.8,21.1L494.6,-16.3M718.5,792.3L712.4,755.4L706.2,718.3L699.8,681.2L693.2,644.1L686.4,606.8L679.4,569.5L672.3,532.2L665.0,494.8L657.6,457.5L650.0,420.1L642.2,382.8L634.3,345.4L626.3,308.1L618.0,270.9L609.7,233.7L601.2,196.5L592.5,159.5L583.7,122.5L574.8,85.7L565.7,48.9L556.5,12.3L547.2,-24.2M880.4,749.2L870.3,713.0L859.9,676.8L849.3,640.5L838.3,604.2L827.1,567.9L815.6,531.6L803.8,495.4L791.8,459.1L779.5,422.9L766.9,386.7L754.1,350.5L741.0,314.5L727.7,278.5L714.2,242.6L700.4,206.8L686.4,171.1L672.1,135.6L657.7,100.2L643.0,64.9L628.1,29.8L613.0,-5.1L597.7,-39.8M991.3,580.0L976.1,545.0L960.5,510.1L944.6,475.3L928.3,440.6L911.6,406.0L894.6,371.5L877.2,337.0L859.5,302.8L841.5,268.6L823.2,234.6L804.5,200.8L785.5,167.1L766.3,133.6L746.7,100.3L726.9,67.2L706.7,34.3L686.3,1.7L665.6,-30.7"/>
+          <text class="sea-label" x="84.7" y="414.3">大 西 洋</text>
+          <text class="sea-label" x="342.6" y="304.8">北 海</text>
+          <text class="sea-label" x="514.0" y="294.9">波 罗 的 海</text>
+          <text class="sea-label" x="444.7" y="700.2">地 中 海</text>
+          <text class="sea-label" x="735.4" y="530.8">黑 海</text>
+
+          <!-- 周边非欧陆地衬底 -->
+          <path class="bg-land" d="M968.3,259.0L968.8,265.8L951.1,266.4L936.1,277.5L930.0,291.4L914.2,292.3L885.6,294.2L870.1,303.7L858.3,333.9L863.1,347.2L847.2,342.7L847.4,366.2L852.3,368.2L851.8,384.6L866.8,391.8L875.0,387.2L887.7,395.2L890.7,404.7L897.9,404.5L906.9,395.2L916.1,380.5L927.8,379.3L938.5,372.0L946.1,381.3L953.0,399.1L941.6,402.3L933.3,410.7L939.1,423.5L926.9,428.1L930.0,433.5L938.7,434.3L951.7,446.9L968.5,444.9L973.9,449.5L974.5,458.4L977.3,462.1L978.0,459.5L978.0,252.2ZM972.8,159.7L972.1,166.9L945.5,198.7L945.6,207.2L959.8,212.8L954.4,223.6L959.2,226.6L956.1,241.0L978.0,240.3L978.0,151.0Z"/>
+          <path class="bg-land" d="M235.7,-17.7L247.2,-14.7L248.8,-18.0L235.7,-18.0ZM96.2,-14.6L106.6,-10.6L110.8,-7.5L131.9,-6.1L153.4,-14.4L163.9,-15.2L169.8,-10.3L189.8,-2.9L213.9,-4.2L238.2,-8.2L231.5,-13.9L226.1,-18.0L88.8,-18.0ZM-13.2,27.3L4.3,18.3L19.1,10.6L28.6,-2.1L49.2,-2.0L61.5,-7.4L71.9,-16.5L78.6,-18.0L-18.0,-18.0L-18.0,-3.6L-17.5,-3.0L-18.0,-0.8L-18.0,22.2Z"/>
+          <path class="bg-land" d="M802.5,751.5L800.5,744.5L793.6,749.0L793.2,744.0L796.7,740.4L792.3,739.4L792.8,726.3L799.1,727.3L800.5,720.7L800.1,720.7L801.6,717.3L799.6,709.9L795.5,711.3L794.8,714.9L789.6,716.3L789.2,716.6L788.0,721.8L787.9,736.5L785.6,746.2L786.9,747.0L783.6,754.2L783.6,754.2L783.6,754.2L797.9,778.0L801.2,778.0Z"/>
+          <path class="bg-land" d="M801.0,698.8L807.6,689.5L803.3,683.0L796.3,684.1L796.2,684.8L791.6,699.9L789.6,716.3L794.8,714.9L795.5,711.3L799.6,709.9Z"/>
+          <path class="bg-land" d="M401.6,776.0L409.8,771.0L411.2,756.7L405.2,753.5L401.6,744.3L393.3,743.6L390.8,733.1L401.7,724.3L404.6,708.2L399.4,703.2L400.0,694.5L408.1,685.7L407.2,682.1L393.8,688.2L394.8,678.7L384.3,675.8L367.1,682.0L363.3,691.4L364.3,709.5L359.4,724.6L348.8,734.1L349.1,748.4L361.4,760.7L361.2,765.2L370.7,773.6L371.3,778.0L399.7,778.0Z"/>
+          <path class="bg-land" d="M370.7,773.6L361.2,765.2L361.4,760.7L349.1,748.4L348.8,734.1L359.4,724.6L364.3,709.5L363.3,691.4L367.1,682.0L356.6,682.2L350.8,677.2L334.5,675.6L319.3,681.2L312.0,677.4L286.6,675.3L260.4,674.2L244.9,677.1L233.9,682.9L216.9,682.7L200.2,689.5L203.7,702.7L202.5,714.1L204.2,734.8L207.7,739.6L203.5,746.2L182.0,744.6L173.5,749.7L163.9,749.0L160.4,762.4L140.1,764.9L131.9,772.4L117.5,773.6L100.7,771.8L71.3,777.2L71.1,778.0L371.3,778.0Z"/>
+          <path class="bg-land" d="M826.6,775.8L828.9,768.1L840.5,761.9L841.7,755.0L846.2,750.3L825.8,736.9L854.8,718.0L857.1,714.3L844.8,694.2L819.6,723.0L800.5,720.7L799.1,727.3L801.6,738.5L800.5,744.5L802.5,751.5L801.2,778.0L824.9,778.0Z"/>
+          <path class="bg-land" d="M956.7,658.9L940.5,646.4L938.8,631.0L943.8,621.7L938.8,611.8L927.6,610.5L910.6,593.2L905.0,599.0L898.4,596.5L881.3,600.8L876.1,605.9L872.5,620.0L866.1,627.3L871.6,640.0L872.8,663.9L844.8,694.2L857.1,714.3L877.1,712.9L903.8,717.3L959.0,736.3L978.0,729.2L978.0,660.5Z"/>
+          <path class="bg-land" d="M819.6,723.0L844.8,694.2L872.8,663.9L871.6,640.0L866.1,627.3L872.5,620.0L876.1,605.9L860.8,614.8L853.0,617.3L838.5,629.9L826.5,634.0L817.8,633.1L803.1,643.2L797.3,641.0L799.2,651.5L796.2,656.7L793.3,661.9L791.4,670.5L796.3,684.1L803.3,683.0L807.6,689.5L801.0,698.8L799.6,709.9L801.6,717.3L800.1,720.7L800.5,720.7Z"/>
+          <path class="bg-land" d="M918.4,542.1L911.3,541.9L903.7,539.6L905.3,532.3L895.8,529.3L896.8,523.7L890.6,522.8L886.0,519.3L868.8,529.8L873.4,535.2L875.3,544.4L886.9,544.7L894.1,547.7L896.7,546.0L902.5,549.0L908.4,546.4L909.4,549.2L918.9,557.0L923.6,554.2Z"/>
+          <path class="bg-land" d="M910.6,593.2L897.8,582.1L898.5,575.4L886.8,556.7L894.1,547.7L886.9,544.7L875.3,544.4L873.4,535.2L868.8,529.8L852.9,526.1L839.1,532.5L826.4,547.7L814.2,550.2L799.2,558.4L777.6,557.5L750.3,551.5L727.8,558.0L713.0,567.2L698.7,583.1L671.5,586.2L668.0,601.5L646.0,606.2L632.5,626.6L643.1,634.2L637.9,649.8L650.3,658.5L661.9,675.6L678.4,672.3L694.7,679.5L704.8,675.1L706.9,666.7L723.2,663.8L737.4,670.9L759.8,663.2L767.6,649.9L781.0,650.7L789.6,646.6L785.7,655.1L793.3,661.9L796.2,656.7L799.2,651.5L797.3,641.0L803.1,643.2L817.8,633.1L826.5,634.0L838.5,629.9L853.0,617.3L860.8,614.8L876.1,605.9L881.3,600.8L898.4,596.5L905.0,599.0L910.6,593.2ZM633.3,586.3L630.5,598.8L627.4,601.4L627.8,605.3L633.5,613.3L644.0,601.3L649.2,594.5L665.9,590.5L667.7,585.4L654.4,581.6L651.5,574.7L639.1,574.3L625.7,582.4Z"/>
+          <path class="bg-land" d="M897.9,504.1L908.2,510.8L907.3,513.6L899.8,515.8L888.1,515.0L886.0,519.3L890.6,522.8L896.8,523.7L895.8,529.3L905.3,532.3L903.7,539.6L911.3,541.9L918.4,542.1L923.6,554.2L934.1,533.8L938.5,530.2L944.6,533.4L943.6,544.3L955.8,549.5L958.8,547.0L954.7,538.5L957.8,531.9L957.4,524.7L953.6,509.9L963.5,503.0L957.5,500.4L951.1,502.7L939.1,493.6L928.4,487.8L923.9,498.6L923.6,504.1L917.4,505.6L904.1,499.1L900.2,500.1ZM909.4,549.2L908.4,546.4L902.5,549.0L896.7,546.0L894.1,547.7L898.8,553.5L908.7,558.7L918.9,557.0Z"/>
+          <path class="bg-land" d="M813.2,509.7L821.1,509.1L830.9,512.9L838.4,524.0L839.1,532.5L852.9,526.1L868.8,529.8L886.0,519.3L888.1,515.0L899.8,515.8L907.3,513.6L908.2,510.8L897.9,504.1L900.2,500.1L890.5,499.7L883.7,494.2L870.3,495.6L863.6,501.8L860.1,499.4L839.4,497.9L819.4,502.2L807.5,503.1L806.6,505.8Z"/>
+          <path class="bg-land" d="M747.5,688.3L751.3,685.7L754.3,685.2L755.7,686.0L756.4,687.8L757.0,686.9L759.3,686.7L761.9,684.6L763.7,684.8L761.9,681.7L770.3,671.1L757.8,680.2L746.8,682.7L745.5,687.6L744.5,688.0Z"/>
+          <path class="bg-land" d="M71.3,777.2L100.7,771.8L117.5,773.6L131.9,772.4L140.1,764.9L160.4,762.4L163.9,749.0L173.5,749.7L182.0,744.6L203.5,746.2L207.7,739.6L204.2,734.8L202.5,714.1L203.7,702.7L200.2,689.5L193.6,687.7L178.7,679.8L164.0,677.4L156.8,667.1L145.8,663.9L138.3,673.8L123.4,689.8L110.1,693.9L92.6,697.4L79.3,706.4L74.6,715.3L64.4,728.9L62.2,752.8L44.8,763.4L35.4,765.4L19.3,773.2L3.8,769.7L-6.3,773.5L-6.7,773.6L-11.5,778.0L71.1,778.0Z"/>
+          <path class="bg-land" d="M673.2,775.4L656.8,772.9L635.2,776.3L634.3,778.0L689.5,778.0ZM783.6,754.2L783.6,754.2L776.6,760.8L763.9,762.8L750.1,761.5L747.5,768.4L741.4,760.2L729.5,760.4L715.6,764.8L709.8,771.4L700.4,778.0L797.9,778.0Z"/>
+          <path class="bg-land" d="M472.0,774.3L450.4,765.8L436.9,762.4L430.0,763.9L411.2,756.7L409.8,771.0L401.6,776.0L399.7,778.0L473.8,778.0ZM635.2,776.3L630.5,770.7L614.1,770.5L608.6,767.9L602.5,768.5L596.3,760.7L574.1,759.0L563.1,762.4L551.9,772.0L549.0,778.0L634.3,778.0Z"/>
+
+          <!-- 欧洲40国矢量板块 -->
+          <g id="countriesLayer">
+          <path class="country" data-code="FRA" data-lineage="latin" data-religion="catholic" tabindex="0" role="button" aria-label="法国" d="M355.7,442.6L353.2,440.6L343.6,430.6L337.2,431.1L330.2,421.0L325.8,412.5L320.4,411.3L319.8,404.4L308.9,406.3L302.5,421.0L271.5,429.7L262.0,419.1L261.0,441.1L241.8,431.3L225.1,431.1L222.8,444.9L239.8,457.0L246.8,468.6L255.6,491.2L245.2,527.8L235.9,537.3L239.8,545.8L263.3,559.7L269.0,556.6L283.1,568.0L299.5,568.3L302.8,557.3L323.7,554.2L350.2,562.8L363.8,553.5L366.2,545.5L359.0,542.3L357.1,527.3L362.3,522.1L359.1,514.5L360.2,509.3L356.6,500.5L350.1,502.7L351.3,494.1L361.9,484.6L362.0,479.8L367.7,482.2L371.5,479.3L374.4,466.0L382.0,453.7L364.5,448.3L359.3,442.6ZM376.8,582.1L379.1,595.1L385.3,599.5L391.0,585.2L389.7,568.8L380.2,575.3Z"/>
+          <path class="country" data-code="ITA" data-lineage="latin" data-religion="catholic" tabindex="0" role="button" aria-label="意大利" d="M407.2,504.0L401.2,506.8L391.7,503.7L388.3,511.1L381.9,511.2L379.9,508.0L372.0,513.7L365.5,513.9L360.2,509.3L359.1,514.5L362.3,522.1L357.1,527.3L359.0,542.3L366.2,545.5L363.8,553.5L369.6,552.7L378.3,544.7L384.8,542.6L395.4,549.7L402.1,552.4L405.3,571.4L414.3,582.8L426.7,595.7L437.6,604.7L448.3,606.1L454.4,613.8L463.7,617.3L468.0,625.5L474.1,627.9L478.6,637.3L484.5,648.2L481.3,652.3L478.4,662.5L478.4,668.2L484.6,666.7L492.4,650.4L498.6,649.1L500.1,639.2L489.3,632.4L495.2,620.1L508.0,622.8L516.4,631.3L518.9,624.4L517.2,620.9L504.4,611.6L493.7,606.2L480.7,599.6L484.7,595.7L481.2,591.6L470.0,591.8L454.4,576.4L447.6,560.7L435.0,550.8L430.8,541.0L432.7,535.6L432.2,526.2L443.3,519.8L453.8,522.7L450.8,514.6L452.3,505.3L433.8,499.9L431.1,493.2L418.1,495.9L416.4,499.4L408.7,496.3ZM449.0,665.7L431.3,663.6L428.9,673.2L450.0,683.3L457.8,685.4L469.5,692.6L472.7,682.9L470.4,677.0L475.8,662.2L464.4,663.8ZM369.3,606.3L371.7,617.4L370.5,640.2L375.7,645.6L382.2,639.8L388.9,641.5L392.5,616.7L384.8,602.7L377.2,607.9Z"/>
+          <path class="country" data-code="ESP" data-lineage="latin" data-religion="catholic" tabindex="0" role="button" aria-label="西班牙" d="M142.5,639.7L144.0,651.5L147.9,659.3L154.9,662.8L162.2,657.4L173.0,653.4L187.2,657.4L206.2,661.7L219.6,649.9L231.5,648.6L237.0,637.2L247.0,630.6L243.2,618.8L251.6,604.8L262.2,596.2L264.6,590.2L283.4,589.6L298.6,579.3L299.5,568.3L283.1,568.0L269.0,556.6L263.3,559.7L239.8,545.8L235.9,537.3L214.4,531.4L203.1,529.4L189.7,522.4L172.0,517.2L156.9,508.9L134.3,515.8L137.3,525.5L132.6,538.3L138.9,535.3L145.1,534.4L145.8,544.5L153.8,547.0L156.8,545.4L164.5,548.5L165.8,558.8L158.1,561.9L154.0,576.1L151.0,578.1L148.1,586.6L141.6,586.2L144.3,599.0L137.0,609.8L140.5,616.7L137.2,621.1L130.0,626.3L129.6,632.7Z"/>
+          <path class="country" data-code="PRT" data-lineage="latin" data-religion="catholic" tabindex="0" role="button" aria-label="葡萄牙" d="M131.3,544.6L132.0,552.1L130.0,559.9L123.9,569.9L120.7,576.9L113.1,581.6L108.4,593.2L109.7,601.2L115.6,605.0L113.7,616.7L107.4,630.2L115.4,630.6L122.4,635.7L129.6,632.7L130.0,626.3L137.2,621.1L140.5,616.7L137.0,609.8L144.3,599.0L141.6,586.2L148.1,586.6L151.0,578.1L154.0,576.1L158.1,561.9L165.8,558.8L164.5,548.5L156.8,545.4L153.8,547.0L145.8,544.5L145.1,534.4L138.9,535.3L132.6,538.3Z"/>
+          <path class="country" data-code="DEU" data-lineage="germanic" data-religion="mix_prot_cath" tabindex="0" role="button" aria-label="德国" d="M452.9,361.4L440.6,353.6L434.1,358.5L422.6,361.5L423.1,354.8L412.3,349.6L412.6,342.3L405.4,344.7L397.4,341.5L396.9,352.2L398.8,359.6L390.4,368.2L388.7,363.8L379.2,363.9L376.6,367.7L378.0,374.3L373.2,391.3L369.4,398.1L362.4,397.2L362.0,417.3L359.0,429.9L361.0,434.4L359.3,442.6L364.5,448.3L382.0,453.7L374.4,466.0L371.5,479.3L382.3,480.5L385.3,476.6L398.5,483.5L402.5,482.8L408.7,488.5L410.8,483.6L422.1,485.0L431.4,482.0L437.5,482.8L441.4,486.8L442.7,483.6L441.2,471.2L445.8,468.9L450.4,460.2L443.6,451.9L437.4,447.1L436.4,439.1L434.4,433.4L443.4,429.5L448.0,424.9L456.7,421.4L459.7,417.8L462.9,420.0L468.2,418.0L463.4,405.9L464.3,399.3L461.5,389.1L457.4,382.3L460.6,377.2L458.1,367.5Z"/>
+          <path class="country" data-code="AUT" data-lineage="germanic" data-religion="catholic" tabindex="0" role="button" aria-label="奥地利" d="M491.7,467.9L492.7,465.4L486.8,462.0L480.9,463.0L471.2,457.3L466.8,458.8L459.7,466.5L450.4,460.2L445.8,468.9L441.2,471.2L442.7,483.6L441.4,486.8L437.5,482.8L431.4,482.0L422.1,485.0L410.8,483.6L408.7,488.5L402.5,482.8L398.5,483.5L398.8,486.9L396.5,491.4L402.1,495.3L408.7,496.3L416.4,499.4L418.1,495.9L431.1,493.2L433.8,499.9L452.3,505.3L463.2,506.9L469.8,502.6L481.2,502.0L483.7,498.8L487.7,486.5L485.2,482.4L492.4,482.2L493.2,474.4Z"/>
+          <path class="country" data-code="NLD" data-lineage="germanic" data-religion="mix_prot_cath" tabindex="0" role="button" aria-label="荷兰" d="M367.3,366.0L350.9,371.8L336.7,398.0L329.8,402.2L329.8,402.2L338.2,405.1L349.6,402.8L356.0,412.0L362.0,417.3L362.4,397.2L369.4,398.1L373.2,391.3L378.0,374.3L376.6,367.7Z"/>
+          <path class="country" data-code="BEL" data-lineage="mix_ger_lat" data-religion="catholic" tabindex="0" role="button" aria-label="比利时" d="M356.0,412.0L349.6,402.8L338.2,405.1L329.8,402.2L329.8,402.2L329.8,402.2L319.8,404.4L320.4,411.3L325.8,412.5L330.2,421.0L337.2,431.1L343.6,430.6L353.2,440.6L355.8,430.2L359.0,429.9L362.0,417.3Z"/>
+          <path class="country" data-code="CHE" data-lineage="mix_ger_lat" data-religion="mix_prot_cath" tabindex="0" role="button" aria-label="瑞士" d="M385.3,476.6L382.3,480.5L371.5,479.3L367.7,482.2L362.0,479.8L361.9,484.6L351.3,494.1L350.1,502.7L356.6,500.5L360.2,509.3L365.5,513.9L372.0,513.7L379.9,508.0L381.9,511.2L388.3,511.1L391.7,503.7L401.2,506.8L407.2,504.0L408.7,496.3L402.1,495.3L396.5,491.4L398.8,486.9L398.5,483.5Z"/>
+          <path class="country" data-code="LUX" data-lineage="mix_ger_lat" data-religion="catholic" tabindex="0" role="button" aria-label="卢森堡" d="M355.8,430.2L353.2,440.6L355.7,442.6L359.3,442.6L361.0,434.4L359.0,429.9Z"/>
+          <path class="country" data-code="DNK" data-lineage="germanic" data-religion="protestant" tabindex="0" role="button" aria-label="丹麦" d="M410.4,332.8L419.0,319.7L422.0,322.0L425.0,315.0L419.5,311.8L418.7,306.4L422.1,300.4L423.1,290.6L414.5,295.4L410.5,300.4L401.4,300.8L397.9,306.2L395.6,311.1L394.0,330.5L397.4,341.5L405.4,344.7L412.6,342.3ZM424.2,327.9L425.2,335.8L436.1,347.1L443.2,331.9L440.1,322.3Z"/>
+          <path class="country" data-code="NOR" data-lineage="germanic" data-religion="protestant" tabindex="0" role="button" aria-label="挪威" d="M564.9,45.5L571.7,38.7L549.2,29.6L539.0,35.3L527.5,36.2L520.1,52.9L509.4,53.0L495.7,62.4L478.1,86.7L466.3,101.0L447.3,137.1L431.2,162.7L413.1,180.8L388.5,194.1L378.6,205.1L375.1,248.9L375.7,269.6L388.1,280.9L401.9,277.9L423.1,257.5L428.9,269.5L433.8,258.8L442.4,246.2L446.3,224.0L440.9,214.2L441.5,189.0L447.8,171.4L456.1,172.0L459.1,164.6L456.2,158.0L468.8,131.6L476.2,110.5L480.7,97.0L487.6,96.9L489.0,86.3L502.4,88.5L502.5,76.1L506.6,75.0L510.2,69.7L518.9,78.8L527.7,76.8L535.8,80.4L540.9,71.1L541.8,57.0L550.5,48.9L560.4,54.6L560.6,68.1L565.6,65.3L574.9,55.4Z"/>
+          <path class="country" data-code="SWE" data-lineage="germanic" data-religion="protestant" tabindex="0" role="button" aria-label="瑞典" d="M435.1,296.8L442.9,318.7L445.8,336.8L458.3,336.1L464.5,321.1L477.3,322.9L483.0,305.0L486.1,273.0L496.2,268.2L504.0,246.4L494.5,236.3L487.4,223.2L492.9,196.2L508.5,179.1L520.5,162.8L518.1,151.4L524.4,137.5L537.1,130.6L533.5,123.6L529.4,94.8L516.8,83.3L506.6,75.0L502.5,76.1L502.4,88.5L489.0,86.3L487.6,96.9L480.7,97.0L476.2,110.5L468.8,131.6L456.2,158.0L459.1,164.6L456.1,172.0L447.8,171.4L441.5,189.0L440.9,214.2L446.3,224.0L442.4,246.2L433.8,258.8L428.9,269.5Z"/>
+          <path class="country" data-code="ISL" data-lineage="germanic" data-religion="protestant" tabindex="0" role="button" aria-label="冰岛" d="M239.7,72.1L223.8,75.5L218.1,66.2L202.6,69.4L199.5,52.2L188.3,48.5L176.9,56.0L188.0,68.6L185.2,73.5L171.3,69.1L180.9,86.3L169.4,89.3L186.0,106.3L194.2,114.1L202.2,114.5L229.6,113.4L245.5,104.6L243.2,89.1L250.3,78.8Z"/>
+          <path class="country" data-code="GBR" data-lineage="mix_ger_cel" data-religion="protestant" tabindex="0" role="button" aria-label="英国" d="M243.7,319.6L236.0,304.8L227.2,302.8L226.1,313.2L220.7,322.3L227.3,324.2L234.2,330.5ZM249.6,342.4L244.1,353.9L247.4,365.5L234.1,367.9L235.2,376.2L252.2,384.1L252.2,384.2L241.0,385.4L218.6,399.9L223.8,405.4L233.9,400.7L244.2,405.7L254.1,399.0L258.7,404.0L279.8,403.6L295.4,407.2L307.8,399.4L305.1,388.8L312.0,384.5L315.6,372.8L302.7,366.5L301.0,358.5L298.9,335.8L292.2,331.1L288.1,307.0L287.8,304.8L277.5,300.9L290.9,286.7L297.3,272.3L286.6,269.4L275.9,269.2L291.7,252.1L279.8,250.5L272.7,246.9L260.7,259.5L251.2,277.3L253.4,288.1L248.6,306.0L256.7,298.9L258.6,305.0L252.5,312.1L253.5,317.8L265.4,324.6L265.5,324.9L269.7,338.2L265.3,348.5L265.3,348.5Z"/>
+          <path class="country" data-code="IRL" data-lineage="celtic" data-religion="catholic" tabindex="0" role="button" aria-label="爱尔兰" d="M227.3,324.2L220.7,322.3L226.1,313.2L227.2,302.8L216.5,308.6L197.4,317.8L196.4,338.2L181.0,353.9L195.6,362.1L218.7,357.8L232.0,344.1L234.2,330.5Z"/>
+          <path class="country" data-code="POL" data-lineage="slavic" data-religion="catholic" tabindex="0" role="button" aria-label="波兰" d="M559.5,353.5L553.6,352.1L533.3,354.3L519.5,353.2L508.9,353.6L507.8,349.0L496.7,346.2L483.1,353.1L465.8,362.0L458.1,367.5L460.6,377.2L457.4,382.3L461.5,389.1L464.3,399.3L463.4,405.9L468.2,418.0L473.9,424.1L482.9,425.7L482.3,430.9L488.9,434.7L490.6,429.8L499.0,431.6L500.4,437.5L509.5,438.3L515.6,447.4L516.4,448.5L521.3,445.6L527.9,452.0L535.0,447.4L540.9,448.9L549.6,445.4L562.0,451.6L564.9,452.4L560.8,444.2L570.1,427.2L575.9,424.3L576.5,418.9L568.6,403.1L567.3,394.7L562.8,386.3L569.2,381.7L568.3,374.1L564.3,367.3L562.8,359.0Z"/>
+          <path class="country" data-code="CZE" data-lineage="slavic" data-religion="catholic" tabindex="0" role="button" aria-label="捷克" d="M462.9,420.0L459.7,417.8L456.7,421.4L448.0,424.9L443.4,429.5L434.4,433.4L436.4,439.1L437.4,447.1L443.6,451.9L450.4,460.2L459.7,466.5L466.8,458.8L471.2,457.3L480.9,463.0L486.8,462.0L492.7,465.4L494.3,461.2L499.9,461.3L504.1,459.2L504.4,457.4L506.7,456.4L507.4,452.1L510.2,451.1L511.9,447.6L515.6,447.4L509.5,438.3L500.4,437.5L499.0,431.6L490.6,429.8L488.9,434.7L482.3,430.9L482.9,425.7L473.9,424.1L468.2,418.0Z"/>
+          <path class="country" data-code="SVK" data-lineage="slavic" data-religion="catholic" tabindex="0" role="button" aria-label="斯洛伐克" d="M549.6,445.4L540.9,448.9L535.0,447.4L527.9,452.0L521.3,445.6L516.4,448.5L515.6,447.4L511.9,447.6L510.2,451.1L507.4,452.1L506.7,456.4L504.4,457.4L504.1,459.2L499.9,461.3L494.3,461.2L492.7,465.4L491.7,467.9L493.2,474.4L499.8,479.1L504.6,481.0L515.2,478.2L516.0,474.3L521.0,473.5L527.0,470.1L528.5,471.3L534.3,468.5L536.9,463.8L540.9,462.3L554.9,466.9L557.4,464.7L559.1,456.8L562.0,451.6Z"/>
+          <path class="country" data-code="LTU" data-lineage="baltic" data-religion="catholic" tabindex="0" role="button" aria-label="立陶宛" d="M579.3,314.7L573.6,314.4L571.5,310.6L561.5,313.9L543.8,314.7L532.3,321.6L536.0,337.3L547.6,339.6L552.8,342.1L552.2,347.4L553.6,352.1L559.5,353.5L562.8,359.0L573.6,357.8L584.5,349.0L585.5,338.0L593.3,330.5L590.9,322.3Z"/>
+          <path class="country" data-code="LVA" data-lineage="baltic" data-religion="protestant" tabindex="0" role="button" aria-label="拉脱维亚" d="M584.7,287.4L575.0,281.8L570.2,280.1L562.2,284.6L562.2,299.4L554.0,300.7L544.3,287.5L535.4,294.9L531.4,307.3L532.3,321.6L543.8,314.7L561.5,313.9L571.5,310.6L573.6,314.4L579.3,314.7L590.9,322.3L596.8,318.1L606.7,308.8L601.3,298.4L598.7,289.4L593.1,286.0Z"/>
+          <path class="country" data-code="EST" data-lineage="uralic" data-religion="protestant" tabindex="0" role="button" aria-label="爱沙尼亚" d="M592.8,247.3L583.1,249.6L572.2,248.2L560.6,252.7L549.2,259.5L551.4,270.3L558.5,276.2L561.8,273.3L562.2,284.6L570.2,280.1L575.0,281.8L584.7,287.4L593.1,286.0L596.3,279.3L590.1,262.3L594.9,250.3L592.8,247.3L592.8,247.3Z"/>
+          <path class="country" data-code="FIN" data-lineage="uralic" data-religion="protestant" tabindex="0" role="button" aria-label="芬兰" d="M560.4,54.6L550.5,48.9L541.8,57.0L540.9,71.1L535.8,80.4L527.7,76.8L518.9,78.8L510.2,69.7L506.6,75.0L516.8,83.3L529.4,94.8L533.5,123.6L537.1,130.6L549.2,137.9L551.3,145.7L546.6,150.4L530.6,173.1L524.2,185.8L521.1,197.1L527.1,213.8L526.9,232.6L536.5,237.9L543.2,247.6L558.0,241.7L573.4,232.4L589.9,227.9L589.9,227.9L589.9,227.9L604.0,200.2L609.4,187.7L610.2,177.5L594.8,167.7L595.2,154.9L584.8,142.7L586.3,125.7L572.6,106.6L576.0,91.3L562.4,81.2L560.6,68.1Z"/>
+          <path class="country" data-code="HUN" data-lineage="uralic" data-religion="catholic" tabindex="0" role="button" aria-label="匈牙利" d="M554.9,466.9L540.9,462.3L536.9,463.8L534.3,468.5L528.5,471.3L527.0,470.1L521.0,473.5L516.0,474.3L515.2,478.2L504.6,481.0L499.8,479.1L493.2,474.4L492.4,482.2L485.2,482.4L487.7,486.5L483.7,498.8L485.9,498.9L488.5,505.3L492.7,507.5L502.8,515.4L513.9,518.6L518.8,515.5L518.8,515.5L528.6,509.9L536.9,510.2L547.2,505.8L554.0,492.3L558.9,478.9L566.3,474.1L564.9,469.2L557.4,464.7Z"/>
+          <path class="country" data-code="RUS" data-lineage="slavic" data-religion="orthodox" tabindex="0" role="button" aria-label="俄罗斯" d="M760.4,-9.3L746.8,-13.4L743.9,-1.0L733.8,7.0L733.7,15.1L725.3,18.3L724.1,5.0L719.4,7.0L708.1,33.6L699.9,48.7L704.4,60.2L696.2,69.1L687.9,65.9L682.9,56.5L689.9,50.3L681.2,42.7L660.8,45.6L670.7,54.1L672.6,65.9L683.3,73.5L685.1,87.2L675.7,84.1L668.9,85.8L659.6,109.7L669.9,120.8L665.3,127.5L642.7,123.0L640.3,131.4L647.7,137.6L649.8,146.7L642.0,144.0L630.0,141.6L623.6,123.2L620.4,114.9L604.3,105.1L608.9,101.3L646.0,104.5L655.9,95.4L659.7,83.1L654.2,71.6L645.4,65.4L612.8,54.3L593.6,55.4L579.8,47.3L574.9,55.4L574.9,55.4L565.6,65.3L560.6,68.1L562.4,81.2L576.0,91.3L572.6,106.6L586.3,125.7L584.8,142.7L595.2,154.9L594.8,167.7L610.2,177.5L609.4,187.7L604.0,200.2L589.9,227.9L589.9,227.9L601.4,234.9L592.8,247.3L592.8,247.3L594.9,250.3L590.1,262.3L596.3,279.3L593.1,286.0L598.7,289.4L601.3,298.4L606.7,308.8L618.6,311.3L621.0,315.7L626.0,312.3L637.2,314.5L640.3,323.0L639.2,328.5L648.7,339.1L653.9,341.5L654.1,345.0L662.2,346.5L666.6,350.6L663.3,355.7L654.3,357.2L652.5,359.5L656.6,365.0L662.1,376.3L662.1,376.3L666.5,376.0L668.4,371.1L672.0,371.2L683.2,366.3L693.2,374.8L691.4,379.3L693.8,384.8L703.2,383.1L709.5,389.9L710.3,393.6L726.8,395.7L734.8,390.0L744.6,396.2L751.3,393.7L770.2,393.6L772.2,398.8L770.8,410.0L776.8,419.1L777.0,425.8L765.8,431.2L761.3,438.4L763.4,446.6L773.4,440.0L775.0,443.8L759.3,457.3L768.5,462.3L762.7,481.0L754.3,486.8L768.5,494.1L785.2,496.1L806.6,505.8L807.5,503.1L819.4,502.2L839.4,497.9L860.1,499.4L863.6,501.8L870.3,495.6L883.7,494.2L890.5,499.7L900.2,500.1L904.1,499.1L917.4,505.6L923.6,504.1L923.9,498.6L928.4,487.8L928.4,487.7L905.6,473.8L901.7,461.4L883.4,450.0L887.3,426.1L897.5,417.5L897.9,404.5L890.7,404.7L887.7,395.2L875.0,387.2L866.8,391.8L851.8,384.6L852.3,368.2L847.4,366.2L847.2,342.7L863.1,347.2L858.3,333.9L870.1,303.7L885.6,294.2L914.2,292.3L930.0,291.4L936.1,277.5L951.1,266.4L968.8,265.8L968.3,259.0L978.0,252.2L978.0,240.3L956.1,241.0L959.2,226.6L954.4,223.6L959.8,212.8L945.6,207.2L945.5,198.7L972.1,166.9L972.8,159.7L978.0,151.0L978.0,-18.0L758.9,-18.0ZM553.6,352.1L552.2,347.4L552.8,342.1L547.6,339.6L536.0,337.3L521.5,344.7L519.5,353.2L533.3,354.3Z"/>
+          <path class="country" data-code="BLR" data-lineage="slavic" data-religion="orthodox" tabindex="0" role="button" aria-label="白俄罗斯" d="M596.8,318.1L590.9,322.3L593.3,330.5L585.5,338.0L584.5,349.0L573.6,357.8L562.8,359.0L564.3,367.3L568.3,374.1L569.2,381.7L562.8,386.3L567.3,394.7L568.6,403.1L574.1,401.7L579.8,395.7L588.7,394.0L600.7,393.7L614.4,396.1L623.6,394.8L628.4,396.7L632.2,392.6L636.1,396.3L646.3,393.3L651.3,394.1L650.0,384.5L652.6,379.7L662.1,376.3L662.1,376.3L656.6,365.0L652.5,359.5L654.3,357.2L663.3,355.7L666.6,350.6L662.2,346.5L654.1,345.0L653.9,341.5L648.7,339.1L639.2,328.5L640.3,323.0L637.2,314.5L626.0,312.3L621.0,315.7L618.6,311.3L606.7,308.8Z"/>
+          <path class="country" data-code="UKR" data-lineage="slavic" data-religion="mix_orth_cath" tabindex="0" role="button" aria-label="乌克兰" d="M662.1,376.3L652.6,379.7L650.0,384.5L651.3,394.1L646.3,393.3L636.1,396.3L632.2,392.6L628.4,396.7L623.6,394.8L614.4,396.1L600.7,393.7L588.7,394.0L579.8,395.7L574.1,401.7L568.6,403.1L576.5,418.9L575.9,424.3L570.1,427.2L560.8,444.2L564.9,452.4L562.0,451.6L559.1,456.8L557.4,464.7L564.9,469.2L566.3,474.1L571.3,469.5L579.4,470.7L587.5,469.7L593.9,473.5L597.9,470.1L606.9,466.9L609.4,462.0L614.7,461.2L617.2,457.9L625.2,454.6L635.4,458.8L640.6,458.6L647.2,462.5L647.5,469.1L652.7,471.2L656.0,478.7L661.4,482.5L661.0,485.5L663.8,486.9L660.7,488.9L653.0,489.9L651.2,487.6L648.8,489.6L650.3,492.8L647.9,499.4L646.7,506.3L643.8,508.9L650.3,511.3L655.9,507.1L662.4,509.1L669.8,493.2L672.5,481.9L683.7,476.9L686.2,483.7L707.1,483.5L709.3,485.1L711.8,486.8L701.0,496.1L699.5,500.2L715.0,502.0L714.2,511.5L722.4,513.4L737.4,497.8L750.6,490.5L751.2,483.2L738.5,488.2L731.1,485.5L730.6,484.0L727.3,474.3L736.2,464.3L747.6,459.8L754.1,451.3L763.4,446.6L761.3,438.4L765.8,431.2L777.0,425.8L776.8,419.1L770.8,410.0L772.2,398.8L770.2,393.6L751.3,393.7L744.6,396.2L734.8,390.0L726.8,395.7L710.3,393.6L709.5,389.9L703.2,383.1L693.8,384.8L691.4,379.3L693.2,374.8L683.2,366.3L672.0,371.2L668.4,371.1L666.5,376.0Z"/>
+          <path class="country" data-code="ROU" data-lineage="latin" data-religion="orthodox" tabindex="0" role="button" aria-label="罗马尼亚" d="M640.0,500.8L640.0,492.5L638.1,484.4L628.9,474.5L623.6,467.3L618.8,462.4L614.7,461.2L609.4,462.0L606.9,466.9L597.9,470.1L593.9,473.5L587.5,469.7L579.4,470.7L571.3,469.5L566.3,474.1L558.9,478.9L554.0,492.3L547.2,505.8L536.9,510.2L544.6,517.1L546.5,523.0L555.0,526.8L556.7,534.5L565.1,539.3L568.9,534.6L572.5,536.6L569.7,540.1L572.5,543.2L577.2,550.5L582.3,548.5L593.1,550.2L613.3,548.5L619.4,542.7L634.7,535.8L645.6,541.0L653.9,541.5L653.7,518.2L658.0,519.2L663.7,513.9L662.4,509.1L655.9,507.1L650.3,511.3L643.8,508.9Z"/>
+          <path class="country" data-code="MDA" data-lineage="latin" data-religion="orthodox" tabindex="0" role="button" aria-label="摩尔多瓦" d="M618.8,462.4L623.6,467.3L628.9,474.5L638.1,484.4L640.0,492.5L640.0,500.8L643.8,508.9L646.7,506.3L647.9,499.4L650.3,492.8L648.8,489.6L651.2,487.6L653.0,489.9L660.7,488.9L663.8,486.9L661.0,485.5L661.4,482.5L656.0,478.7L652.7,471.2L647.5,469.1L647.2,462.5L640.6,458.6L635.4,458.8L625.2,454.6L617.2,457.9L614.7,461.2Z"/>
+          <path class="country" data-code="BGR" data-lineage="slavic" data-religion="orthodox" tabindex="0" role="button" aria-label="保加利亚" d="M569.5,547.8L571.4,554.6L578.9,562.0L574.2,568.5L572.4,574.7L574.1,576.8L572.1,579.7L579.7,585.0L581.9,597.4L592.5,596.8L603.3,590.2L614.1,595.4L626.8,591.8L625.7,582.4L639.1,574.3L651.5,574.7L645.3,564.8L648.2,550.5L653.9,541.5L645.6,541.0L634.7,535.8L619.4,542.7L613.3,548.5L593.1,550.2L582.3,548.5L577.2,550.5L572.5,543.2Z"/>
+          <path class="country" data-code="GRC" data-lineage="paleo" data-religion="orthodox" tabindex="0" role="button" aria-label="希腊" d="M636.5,707.7L636.5,704.4L624.8,704.7L612.8,707.3L603.6,702.0L601.5,710.3L621.0,711.6L621.1,714.7L643.5,710.1L644.7,704.3ZM579.3,598.3L577.2,601.8L569.4,602.2L564.3,606.9L555.0,609.3L555.1,614.3L550.6,617.4L550.1,623.6L543.9,633.3L545.2,638.6L553.6,648.8L560.0,657.0L563.6,669.3L570.4,683.8L583.7,690.8L593.9,689.5L586.5,673.6L596.0,670.5L590.6,661.5L605.0,664.8L603.7,654.3L595.7,649.7L586.6,641.9L591.7,637.2L583.5,629.2L579.2,618.3L581.5,613.8L590.2,622.7L598.3,621.8L605.3,617.8L594.1,608.4L610.9,601.4L618.6,602.1L627.4,601.4L630.5,598.8L633.3,586.3L625.7,582.4L626.8,591.8L614.1,595.4L603.3,590.2L592.5,596.8L581.9,597.4Z"/>
+          <path class="country" data-code="CYP" data-lineage="paleo" data-religion="orthodox" tabindex="0" role="button" aria-label="塞浦路斯" d="M737.3,690.4L742.4,697.0L750.4,697.6L764.5,686.2L763.7,684.8L761.9,684.6L759.3,686.7L757.0,686.9L756.4,687.8L755.7,686.0L754.3,685.2L751.3,685.7L747.5,688.3L744.5,688.0Z"/>
+          <path class="country" data-code="SRB" data-lineage="slavic" data-religion="orthodox" tabindex="0" role="button" aria-label="塞尔维亚" d="M522.4,522.7L526.9,527.8L522.1,535.3L522.1,535.3L527.0,534.9L524.1,543.5L531.1,550.3L529.6,559.4L526.4,560.4L530.2,563.4L532.4,565.9L537.1,567.7L542.6,571.2L541.6,572.9L544.8,571.3L546.3,564.9L548.7,563.7L550.9,566.2L553.6,567.1L555.6,570.0L558.0,570.7L561.0,574.0L563.0,573.7L561.8,578.4L560.3,580.8L560.9,582.2L565.6,580.6L572.1,579.7L574.1,576.8L572.4,574.7L574.2,568.5L578.9,562.0L571.4,554.6L569.5,547.8L572.5,543.2L569.7,540.1L572.5,536.6L568.9,534.6L565.1,539.3L556.7,534.5L555.0,526.8L546.5,523.0L544.6,517.1L536.9,510.2L528.6,509.9L518.8,515.5L518.8,515.5Z"/>
+          <path class="country" data-code="MNE" data-lineage="slavic" data-religion="orthodox" tabindex="0" role="button" aria-label="黑山" d="M541.6,572.9L542.6,571.2L537.1,567.7L532.4,565.9L530.2,563.4L526.4,560.4L523.9,562.3L519.6,566.9L518.0,577.4L516.6,580.7L522.9,584.2L527.1,590.1L530.2,591.4L528.9,585.5L534.5,575.8L535.6,579.3L539.3,577.4Z"/>
+          <path class="country" data-code="MKD" data-lineage="slavic" data-religion="orthodox" tabindex="0" role="button" aria-label="北马其顿" d="M565.6,580.6L560.9,582.2L557.8,583.2L549.7,586.8L549.3,590.7L547.5,590.7L547.5,590.7L546.1,597.3L548.7,605.2L555.0,609.3L564.3,606.9L569.4,602.2L577.2,601.8L579.3,598.3L581.9,597.4L579.7,585.0L572.1,579.7Z"/>
+          <path class="country" data-code="HRV" data-lineage="slavic" data-religion="catholic" tabindex="0" role="button" aria-label="克罗地亚" d="M478.1,510.5L476.9,518.2L472.3,520.2L472.4,525.5L467.1,525.1L462.6,522.0L460.1,525.2L450.8,524.4L450.3,524.7L449.9,531.3L453.8,537.7L458.0,529.6L466.7,532.6L466.9,539.0L473.1,547.0L470.4,548.4L482.1,562.3L494.9,567.7L503.1,574.2L516.6,580.7L516.6,580.7L518.0,577.4L505.3,570.8L499.8,563.0L494.5,559.0L488.0,552.1L484.9,546.2L478.1,537.5L480.9,529.5L485.8,533.8L488.6,529.8L494.9,529.3L506.5,532.0L515.8,531.4L522.1,535.3L526.9,527.8L522.4,522.7L518.8,515.5L513.9,518.6L502.8,515.4L492.7,507.5L488.5,505.3Z"/>
+          <path class="country" data-code="SVN" data-lineage="slavic" data-religion="catholic" tabindex="0" role="button" aria-label="斯洛文尼亚" d="M450.8,514.6L453.8,522.7L450.8,524.4L460.1,525.2L462.6,522.0L467.1,525.1L472.4,525.5L472.3,520.2L476.9,518.2L478.1,510.5L488.5,505.3L485.9,498.9L483.7,498.8L481.2,502.0L469.8,502.6L463.2,506.9L452.3,505.3Z"/>
+          <path class="country" data-code="BIH" data-lineage="slavic" data-religion="mix_bih_3" tabindex="0" role="button" aria-label="波黑" d="M519.6,566.9L523.9,562.3L526.4,560.4L529.6,559.4L531.1,550.3L524.1,543.5L527.0,534.9L522.1,535.3L522.1,535.3L515.8,531.4L506.5,532.0L494.9,529.3L488.6,529.8L485.8,533.8L480.9,529.5L478.1,537.5L484.9,546.2L488.0,552.1L494.5,559.0L499.8,563.0L505.3,570.8L518.0,577.4Z"/>
+          <path class="country" data-code="ALB" data-lineage="paleo" data-religion="islam" tabindex="0" role="button" aria-label="阿尔巴尼亚" d="M548.7,605.2L546.1,597.3L547.5,590.7L547.5,590.7L546.1,583.9L542.6,582.2L539.3,577.4L535.6,579.3L534.5,575.8L528.9,585.5L530.2,591.4L530.2,591.4L532.7,594.3L531.1,600.3L530.6,613.2L532.3,622.1L540.8,628.0L541.3,632.1L543.9,633.3L550.1,623.6L550.6,617.4L555.1,614.3L555.0,609.3Z"/>
+          <path class="country" data-code="XKX" data-lineage="paleo" data-religion="islam" tabindex="0" role="button" aria-label="科索沃" d="M549.3,590.7L549.7,586.8L557.8,583.2L560.9,582.2L560.3,580.8L561.8,578.4L563.0,573.7L561.0,574.0L558.0,570.7L555.6,570.0L553.6,567.1L550.9,566.2L548.7,563.7L546.3,564.9L544.8,571.3L541.6,572.9L539.3,577.4L542.6,582.2L546.1,583.9L547.5,590.7Z"/>
+          </g>
+
+          <!-- 细引线与国名标注 -->
+          <g id="leadersLayer">
+          <line class="leader-line" x1="356.0" y1="396.0" x2="355.3" y2="392.1"/>
+          <circle class="leader-dot" cx="356.0" cy="396.0" r="1.7"/>
+          <line class="leader-line" x1="346.0" y1="426.0" x2="332.0" y2="426.7"/>
+          <circle class="leader-dot" cx="346.0" cy="426.0" r="1.7"/>
+          <line class="leader-line" x1="358.0" y1="439.0" x2="351.0" y2="450.2"/>
+          <circle class="leader-dot" cx="358.0" cy="439.0" r="1.7"/>
+          <line class="leader-line" x1="647.0" y1="482.0" x2="653.6" y2="478.5"/>
+          <circle class="leader-dot" cx="647.0" cy="482.0" r="1.7"/>
+          <line class="leader-line" x1="464.0" y1="513.0" x2="453.9" y2="514.9"/>
+          <circle class="leader-dot" cx="464.0" cy="513.0" r="1.7"/>
+          <line class="leader-line" x1="525.0" y1="577.0" x2="503.3" y2="586.4"/>
+          <circle class="leader-dot" cx="525.0" cy="577.0" r="1.7"/>
+          <line class="leader-line" x1="552.0" y1="576.0" x2="579.0" y2="578.4"/>
+          <circle class="leader-dot" cx="552.0" cy="576.0" r="1.7"/>
+          <line class="leader-line" x1="565.0" y1="594.0" x2="585.0" y2="604.8"/>
+          <circle class="leader-dot" cx="565.0" cy="594.0" r="1.7"/>
+          <line class="leader-line" x1="539.0" y1="603.0" x2="521.5" y2="615.2"/>
+          <circle class="leader-dot" cx="539.0" cy="603.0" r="1.7"/>
+          <line class="leader-line" x1="748.0" y1="695.0" x2="747.5" y2="708.5"/>
+          <circle class="leader-dot" cx="748.0" cy="695.0" r="1.7"/>
+          </g>
+          <g id="labelsLayer">
+          <text class="map-label" data-label-code="ISL" x="213" y="86">冰岛</text>
+          <text class="map-label" data-label-code="NOR" x="413" y="215">挪威</text>
+          <text class="map-label" data-label-code="SWE" x="474" y="215">瑞典</text>
+          <text class="map-label" data-label-code="FIN" x="569" y="168">芬兰</text>
+          <text class="map-label" data-label-code="IRL" x="213" y="338">爱尔兰</text>
+          <text class="map-label" data-label-code="GBR" x="277" y="355">英国</text>
+          <text class="map-label map-label-sm" data-label-code="DNK" x="407" y="314">丹麦</text>
+          <text class="map-label map-label-sm" data-label-code="EST" x="574" y="268">爱沙尼亚</text>
+          <text class="map-label map-label-sm" data-label-code="LVA" x="573" y="305">拉脱维亚</text>
+          <text class="map-label map-label-sm" data-label-code="LTU" x="562" y="336">立陶宛</text>
+          <text class="map-label" data-label-code="BLR" x="619" y="360">白俄罗斯</text>
+          <text class="map-label" data-label-code="RUS" x="760" y="255">俄罗斯</text>
+          <text class="map-label map-label-sm" data-label-code="NLD" x="349" y="386">荷兰</text>
+          <text class="map-label map-label-sm" data-label-code="BEL" x="321" y="427">比利时</text>
+          <text class="map-label map-label-sm" data-label-code="LUX" x="344" y="456">卢森堡</text>
+          <text class="map-label" data-label-code="DEU" x="417" y="412">德国</text>
+          <text class="map-label" data-label-code="POL" x="517" y="402">波兰</text>
+          <text class="map-label map-label-sm" data-label-code="CZE" x="474" y="444">捷克</text>
+          <text class="map-label map-label-sm" data-label-code="SVK" x="522" y="464">斯洛伐克</text>
+          <text class="map-label" data-label-code="UKR" x="668" y="441">乌克兰</text>
+          <text class="map-label" data-label-code="FRA" x="306" y="490">法国</text>
+          <text class="map-label map-label-sm" data-label-code="CHE" x="379" y="496">瑞士</text>
+          <text class="map-label" data-label-code="AUT" x="466" y="483">奥地利</text>
+          <text class="map-label" data-label-code="HUN" x="524" y="492">匈牙利</text>
+          <text class="map-label" data-label-code="ROU" x="596" y="510">罗马尼亚</text>
+          <text class="map-label map-label-sm" data-label-code="MDA" x="664" y="476">摩尔多瓦</text>
+          <text class="map-label" data-label-code="PRT" x="128" y="586">葡萄牙</text>
+          <text class="map-label" data-label-code="ESP" x="218" y="585">西班牙</text>
+          <text class="map-label" data-label-code="ITA" x="426" y="567">意大利</text>
+          <text class="map-label map-label-sm" data-label-code="SVN" x="443" y="516">斯洛文尼亚</text>
+          <text class="map-label map-label-sm" data-label-code="HRV" x="477" y="536">克罗地亚</text>
+          <text class="map-label map-label-sm" data-label-code="BIH" x="508" y="558">波黑</text>
+          <text class="map-label map-label-sm" data-label-code="SRB" x="554" y="545">塞尔维亚</text>
+          <text class="map-label" data-label-code="BGR" x="618" y="566">保加利亚</text>
+          <text class="map-label map-label-sm" data-label-code="MNE" x="493" y="589">黑山</text>
+          <text class="map-label map-label-sm" data-label-code="XKX" x="590" y="579">科索沃</text>
+          <text class="map-label map-label-sm" data-label-code="MKD" x="595" y="608">北马</text>
+          <text class="map-label map-label-sm" data-label-code="ALB" x="512" y="619">阿尔巴尼亚</text>
+          <text class="map-label" data-label-code="GRC" x="574" y="639">希腊</text>
+          <text class="map-label map-label-sm" data-label-code="CYP" x="747" y="716">塞浦路斯</text>
+          </g>
+
+          <!-- 1054 东西教会大分裂红线 -->
+          <g class="schism-group is-hidden" id="schismLayer">
+            <path class="schism-halo" d="M593.4,225.4 C593.6,229.2 594.3,240.4 594.2,248.5 C594.1,256.6 591.4,264.8 593.0,273.9 C594.6,283.0 603.7,292.6 603.7,302.9 C603.7,313.2 598.8,324.6 593.2,335.7 C587.6,346.9 573.8,358.8 570.0,369.9 C566.2,381.0 566.9,393.0 570.5,402.4 C574.2,411.9 585.7,419.0 591.8,426.5 C597.9,434.0 607.6,440.2 607.2,447.3 C606.9,454.4 596.7,464.0 589.9,469.0 C583.1,474.1 573.4,471.1 566.5,477.6 C559.6,484.1 555.4,499.7 548.4,507.9 C541.3,516.1 532.1,521.9 524.3,526.8 C516.5,531.7 507.5,533.0 501.8,537.3 C496.1,541.6 488.8,545.9 490.0,552.8 C491.1,559.7 503.6,566.3 508.8,578.8 C513.9,591.2 518.8,619.4 520.8,627.5"/>
+            <path class="schism-line" d="M593.4,225.4 C593.6,229.2 594.3,240.4 594.2,248.5 C594.1,256.6 591.4,264.8 593.0,273.9 C594.6,283.0 603.7,292.6 603.7,302.9 C603.7,313.2 598.8,324.6 593.2,335.7 C587.6,346.9 573.8,358.8 570.0,369.9 C566.2,381.0 566.9,393.0 570.5,402.4 C574.2,411.9 585.7,419.0 591.8,426.5 C597.9,434.0 607.6,440.2 607.2,447.3 C606.9,454.4 596.7,464.0 589.9,469.0 C583.1,474.1 573.4,471.1 566.5,477.6 C559.6,484.1 555.4,499.7 548.4,507.9 C541.3,516.1 532.1,521.9 524.3,526.8 C516.5,531.7 507.5,533.0 501.8,537.3 C496.1,541.6 488.8,545.9 490.0,552.8 C491.1,559.7 503.6,566.3 508.8,578.8 C513.9,591.2 518.8,619.4 520.8,627.5"/>
+            <circle cx="593.4" cy="225.4" r="3" fill="#A8322A" stroke="#F7F5F0" stroke-width="1.2"/>
+            <line x1="596.4" y1="225.4" x2="607" y2="225.4" stroke="#A8322A" stroke-width="1.2"/>
+            <g transform="translate(660, 225.4)">
+              <rect class="schism-badge-bg" x="-53" y="-10.5" width="106" height="21" rx="3"/>
+              <text class="schism-badge-text" x="0" y="0.5">1054 东西教会红线</text>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <!-- 无遮挡实时底牌阅读条 -->
+    <section class="detail-panel" aria-live="polite">
+      <div class="detail-idle" id="detailIdle">
+        <div class="idle-hint"><strong>轻触或悬停任意国家</strong>，查看《堪炉》三层底牌；点击下方图例可按阵营高亮筛选。</div>
+        <div class="quick-picks">
+          <span class="quick-label">典型样本：</span>
+          <button class="quick-chip" type="button" data-pick="UKR">乌克兰</button>
+          <button class="quick-chip" type="button" data-pick="BIH">波黑</button>
+          <button class="quick-chip" type="button" data-pick="HUN">匈牙利</button>
+          <button class="quick-chip" type="button" data-pick="GBR">英国</button>
+          <button class="quick-chip" type="button" data-pick="ROU">罗马尼亚</button>
+        </div>
+      </div>
+
+      <div class="detail-active" id="detailActive">
+        <div class="detail-head">
+          <div class="detail-title-wrap">
+            <span class="detail-name" id="dName"></span>
+            <span class="detail-en" id="dEn"></span>
+            <span class="detail-block" id="dBlock"></span>
+          </div>
+          <button class="detail-close" id="btnCloseDetail" type="button">收起</button>
+        </div>
+        <div class="detail-grid">
+          <div class="detail-field"><span class="lbl">血统底盘</span><span id="dBlood"></span></div>
+          <div class="detail-field"><span class="lbl">语言阵营</span><span id="dLang"></span></div>
+          <div class="detail-field"><span class="lbl">宗教阵营</span><span id="dRel"></span></div>
+        </div>
+        <p class="detail-note" id="dNote"></p>
+      </div>
+    </section>
+
+    <!-- 独立底部图例栏（支持点击筛选高亮） -->
+    <footer class="legend-bar">
+      <div class="legend-head">
+        <span class="legend-title" id="legendTitle">图例 · 早期血统与族群底盘（点击可筛选高亮）</span>
+        <button class="legend-reset" id="btnResetFilter" type="button">显示全部国家</button>
+      </div>
+      <div class="legend-items" id="legendItems"></div>
+    </footer>
+  </div>
+
+  <div class="standalone-foot">堪炉 · 史海词典特别篇｜军事上日耳曼赢了战场，文化上罗马赢了后代，政治上宗教画下了生死线</div>
+
+  <script>
+    (function () {
+      // Detect iframe embed mode cleanly
+      var inIframe = false;
+      try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
+      if (inIframe) {
+        document.body.classList.add('is-embed');
+        var fsLink = document.getElementById('fullscreenLink');
+        if (fsLink) fsLink.href = window.location.href;
+      }
+
+      var DATA = {"FRA":{"zh":"法国","en":"France","lineage":"latin","religion":"catholic","block":"1. 拉丁天主教圈","blood":"日耳曼征服者（法兰克）＋罗马化高卢土著（被土著同化）","lang":"罗曼（拉丁）语族 · 法语","relText":"天主教","note":"西法兰克演变而来，法兰克贵族被罗马化土著“文化夺舍”后成为拉丁文化圈老大与欧盟政治大脑。"},"ITA":{"zh":"意大利","en":"Italy","lineage":"latin","religion":"catholic","block":"1. 拉丁天主教圈","blood":"古罗马拉丁根＋少量东哥特/伦巴第日耳曼融入","lang":"罗曼（拉丁）语族 · 意大利语","relText":"天主教（罗马教廷核心）","note":"古罗马文明大本营，文艺复兴策源地；底蕴深厚、高福利，财政纪律相对松散。"},"ESP":{"zh":"西班牙","en":"Spain","lineage":"latin","religion":"catholic","block":"1. 拉丁天主教圈","blood":"伊比利亚/凯尔特罗马化土著＋西哥特日耳曼（含史前活化石巴斯克人）","lang":"罗曼（拉丁）语族 · 西班牙语","relText":"天主教","note":"七百年“收复失地运动”锻造出全欧最狂热的天主教卫道士，曾倾南美白银投入三十年战争。"},"PRT":{"zh":"葡萄牙","en":"Portugal","lineage":"latin","religion":"catholic","block":"1. 拉丁天主教圈","blood":"罗马化伊比利亚土著＋日耳曼西哥特/苏维汇融入","lang":"罗曼（拉丁）语族 · 葡萄牙语","relText":"天主教","note":"伊比利亚西缘拉丁天主教古国，大航海时代最早冲向大西洋的先锋之一。"},"DEU":{"zh":"德国","en":"Germany","lineage":"germanic","religion":"mix_prot_cath","block":"2. 日耳曼新教/混合圈","blood":"西日耳曼留守德意志诸部（东法兰克核心）","lang":"日耳曼语族 · 德语","relText":"双色断层：北德新教（普鲁士）× 南德天主教（巴伐利亚）","note":"1517宗教改革与三十年战争主战场；今日欧盟经济引擎与钱袋子，重契约、守纪律、制造强。"},"AUT":{"zh":"奥地利","en":"Austria","lineage":"germanic","religion":"catholic","block":"2. 日耳曼新教/混合圈","blood":"西日耳曼底盘（东法兰克南翼，混有中欧邻族）","lang":"日耳曼语族 · 德语","relText":"天主教（哈布斯堡护教核心）","note":"说德语的日耳曼天主教强权，哈布斯堡王朝长期执掌神圣罗马帝国皇冠。"},"NLD":{"zh":"荷兰","en":"Netherlands","lineage":"germanic","religion":"mix_prot_cath","block":"2. 日耳曼新教/混合圈","blood":"西日耳曼底盘（中法兰克北端低地）","lang":"日耳曼语族 · 荷兰语","relText":"双色断层：北部新教（加尔文宗）× 南部天主教","note":"脱离西班牙哈布斯堡独立后凭新教契约与商业崛起，欧盟里最讲财政纪律的“节俭派”之一。"},"BEL":{"zh":"比利时","en":"Belgium","lineage":"mix_ger_lat","religion":"catholic","block":"1 & 2. 法德夹心缓冲带","blood":"双色底盘：北弗拉芒（日耳曼）× 南瓦隆（拉丁）","lang":"荷兰语（北）＋法语（南）","relText":"天主教为主","note":"公元843年中法兰克碎裂留下的典型夹心带，首都布鲁塞尔恰成今日欧盟与北约总部。"},"CHE":{"zh":"瑞士","en":"Switzerland","lineage":"mix_ger_lat","religion":"mix_prot_cath","block":"2. 中法兰克中立奇迹","blood":"双色底盘：德语区（日耳曼）× 法/意语区（拉丁）","lang":"德语、法语、意大利语并行","relText":"双色断层：新教 × 天主教并存","note":"中法兰克碎渣里长出的异类：早年靠高信用雇佣兵立身，近代凭永久中立成为全欧保险柜。"},"LUX":{"zh":"卢森堡","en":"Luxembourg","lineage":"mix_ger_lat","religion":"catholic","block":"2. 法德夹心缓冲带","blood":"双色底盘：日耳曼 × 拉丁交汇处","lang":"卢森堡语/德语（日耳曼）＋法语（拉丁）","relText":"天主教","note":"查理曼分家后的中法兰克残片，地处法德接缝，今天成为欧洲金融与富裕小国样本。"},"DNK":{"zh":"丹麦","en":"Denmark","lineage":"germanic","religion":"protestant","block":"2. 日耳曼新教/混合圈","blood":"纯正北日耳曼（维京留守老家）","lang":"北日耳曼语 · 丹麦语","relText":"新教（路德宗）","note":"维京时代曾渡海建立“丹麦法区”并统治英格兰；北欧最纯正的日耳曼老底子之一。"},"NOR":{"zh":"挪威","en":"Norway","lineage":"germanic","religion":"protestant","block":"2. 日耳曼新教/混合圈","blood":"纯正北日耳曼（维京西线拓荒派）","lang":"北日耳曼语 · 挪威语","relText":"新教（路德宗）","note":"孤悬极北的纯血日耳曼留守派，维京时期向西殖民冰岛、格陵兰乃至北美。"},"SWE":{"zh":"瑞典","en":"Sweden","lineage":"germanic","religion":"protestant","block":"2. 日耳曼新教/混合圈","blood":"纯正北日耳曼（维京东线罗斯人源头）","lang":"北日耳曼语 · 瑞典语","relText":"新教（路德宗）","note":"东线维京“罗斯人”老家，三十年战争的新教猛将，深刻影响芬兰与波罗的海北岸。"},"ISL":{"zh":"冰岛","en":"Iceland","lineage":"germanic","religion":"protestant","block":"2. 日耳曼新教/混合圈","blood":"最纯正北日耳曼（挪威维京拓荒后裔）","lang":"北日耳曼语 · 冰岛语（古诺尔斯活化石）","relText":"新教（路德宗）","note":"全欧洲血统与语言最纯正的日耳曼活化石，今天仍可直接读懂千年前古诺尔斯语文献。"},"GBR":{"zh":"英国","en":"United Kingdom","lineage":"mix_ger_cel","religion":"protestant","block":"3. 盎萨与凯尔特离岸圈","blood":"双色底盘：英格兰（盎萨日耳曼＋诺曼）× 苏/威/北爱（凯尔特土著）","lang":"英语（日耳曼基底＋诺曼法语混血）","relText":"新教（英国圣公会；北爱尔兰存天主教断层）","note":"罗马撤军后盎萨人登岛捡漏，1066又被诺曼征服；孤悬海外专玩“离岸平衡”（脱欧根源）。"},"IRL":{"zh":"爱尔兰","en":"Ireland","lineage":"celtic","religion":"catholic","block":"3. 盎萨与凯尔特离岸圈","blood":"凯尔特老土著（退守不列颠群岛西缘）","lang":"英语为主（民族母语属凯尔特语族）","relText":"天主教","note":"西欧最古老原住民凯尔特人的顽强堡垒，顶着民族与宗教双重断层与英格兰死磕千年。"},"POL":{"zh":"波兰","en":"Poland","lineage":"slavic","religion":"catholic","block":"4. 东欧“向西看”缓冲带","blood":"西斯拉夫人","lang":"西斯拉夫语 · 波兰语（拉丁字母）","relText":"天主教（公元966年受洗）","note":"与俄罗斯同属斯拉夫却成千年死敌：966年皈依天主教、用拉丁字母，自认“西方东方盾牌”。"},"CZE":{"zh":"捷克","en":"Czechia","lineage":"slavic","religion":"catholic","block":"4. 东欧“向西看”缓冲带","blood":"西斯拉夫人（波希米亚，深受神罗/德意志影响）","lang":"西斯拉夫语 · 捷克语（拉丁字母）","relText":"传统天主教（宗教改革先声，今高度世俗化）","note":"三十年战争导火索“布拉格掷窗事件”发生地；身在东欧板块却深度融入中欧西方体系。"},"SVK":{"zh":"斯洛伐克","en":"Slovakia","lineage":"slavic","religion":"catholic","block":"4. 东欧“向西看”缓冲带","blood":"西斯拉夫人","lang":"西斯拉夫语 · 斯洛伐克语（拉丁字母）","relText":"天主教","note":"西斯拉夫天主教成员，长期处在中欧帝国交界处，文化与字母体系全面向西看齐。"},"LTU":{"zh":"立陶宛","en":"Lithuania","lineage":"baltic","religion":"catholic","block":"4. 东欧“向西看”缓冲带","blood":"波罗的海人（非斯拉夫、非日耳曼，保留最古印欧语）","lang":"波罗的海语族 · 立陶宛语（拉丁字母）","relText":"天主教（1387年欧洲最后一个改宗异教国）","note":"1387年联姻波兰改信天主教，把自己钉死在1054红线西侧，今日北约东扩反俄铁前线。"},"LVA":{"zh":"拉脱维亚","en":"Latvia","lineage":"baltic","religion":"protestant","block":"4. 东欧“向西看”缓冲带","blood":"波罗的海人（印欧最古分支，立陶宛近亲）","lang":"波罗的海语族 · 拉脱维亚语（拉丁字母）","relText":"新教为主（受德意志条顿骑士团与瑞典深远影响）","note":"虽紧邻俄罗斯但早年皈依西方新教、使用拉丁字母，坚定站队欧盟与北约反俄前线。"},"EST":{"zh":"爱沙尼亚","en":"Estonia","lineage":"uralic","religion":"protestant","block":"4 & 6. 乌拉尔北支 · 反俄鹰派","blood":"非印欧·乌拉尔系（芬兰亲戚，与拉/立并非同族）","lang":"乌拉尔语系 · 爱沙尼亚语（拉丁字母）","relText":"新教为主（受瑞典与德意志影响）","note":"波罗的海三国里唯一的乌拉尔“外星亲戚”；紧贴北极熊的危机感使其成为欧盟最硬反俄急先锋。"},"FIN":{"zh":"芬兰","en":"Finland","lineage":"uralic","religion":"protestant","block":"6. 乌拉尔北支“外星亲戚”","blood":"非印欧·乌拉尔系（非日耳曼、非斯拉夫）","lang":"乌拉尔语系 · 芬兰语（匈牙利远亲）","relText":"新教（受瑞典数百年统治影响）","note":"与匈牙利同源却走出相反生存路：面对俄罗斯威胁果断放弃数十年中立、连夜冲进北约。"},"HUN":{"zh":"匈牙利","en":"Hungary","lineage":"uralic","religion":"catholic","block":"6. 乌拉尔南支 · 欧盟“显眼包”","blood":"非印欧·乌拉尔系（公元895年草原马扎尔骑兵）","lang":"乌拉尔语系 · 匈牙利语（与周边全不通）","relText":"天主教（公元1000年为活命改宗）","note":"一刀隔断西/南斯拉夫的孤岛小国；四面无亲逼出欧尔班极度务实、绝不站死队的“端水大师”本能。"},"RUS":{"zh":"俄罗斯","en":"Russia","lineage":"slavic","religion":"orthodox","block":"5. 东正教核心圈","blood":"东斯拉夫主体（早期维京罗斯贵族建基辅罗斯后被同化）","lang":"东斯拉夫语 · 俄语（西里尔字母）","relText":"东正教（988年受洗，自认“第三罗马”）","note":"拜占庭衣钵最大继承者，988年选定东正教一脚改写千年俄欧格局，是1054红线东侧绝对核心。"},"BLR":{"zh":"白俄罗斯","en":"Belarus","lineage":"slavic","religion":"orthodox","block":"5. 东正教核心圈","blood":"东斯拉夫人","lang":"东斯拉夫语 · 白俄语/俄语（西里尔字母）","relText":"东正教为主","note":"东斯拉夫东正教核心成员，历史上虽曾受波立联邦影响，当代政治与文明底座高度绑定莫斯科。"},"UKR":{"zh":"乌克兰","en":"Ukraine","lineage":"slavic","religion":"mix_orth_cath","block":"5. 1054红线撕裂前沿","blood":"东斯拉夫人（基辅罗斯发祥地）","lang":"东斯拉夫语 · 乌克兰语/俄语（西里尔字母）","relText":"双色断层：乌东东正教 × 乌西天主教/希腊礼天主教","note":"刚好骑在1054东西教会分裂红线上：乌西向欧盟北约钻，乌东系沙俄底盘，一条国界框进两大板块。"},"ROU":{"zh":"罗马尼亚","en":"Romania","lineage":"latin","religion":"orthodox","block":"5. 东正教里的拉丁孤岛","blood":"古罗马达契亚行省老兵与移民后裔","lang":"罗曼（拉丁）语族 · 罗马尼亚语（拉丁字母）","relText":"东正教（紧邻拜占庭）","note":"全欧洲独一份的奇葩拼图：血统与语言保住了纯正拉丁底色，宗教却信东正教。"},"MDA":{"zh":"摩尔多瓦","en":"Moldova","lineage":"latin","religion":"orthodox","block":"5. 东正教里的拉丁孤岛","blood":"达契亚-罗马人后裔（与罗马尼亚同源）","lang":"罗曼（拉丁）语族 · 罗马尼亚语","relText":"东正教","note":"与罗马尼亚同属东欧拉丁语孤岛，夹在罗马尼亚与乌克兰之间，地缘拉锯剧烈。"},"BGR":{"zh":"保加利亚","en":"Bulgaria","lineage":"slavic","religion":"orthodox","block":"5. 东正教核心圈","blood":"南斯拉夫主体（融合早期保加尔人）","lang":"南斯拉夫语 · 保加利亚语（西里尔字母诞生地）","relText":"东正教","note":"西里尔字母的发源与推广中心，拜占庭东正教文明在巴尔干东部的重要支柱。"},"GRC":{"zh":"希腊","en":"Greece","lineage":"paleo","religion":"orthodox","block":"5. 东正教核心圈","blood":"希腊根（欧洲最早城邦文明与拜占庭文化底座）","lang":"希腊语（独立印欧分支 · 希腊字母）","relText":"东正教","note":"东罗马（拜占庭）文化母体；身处欧盟却因南欧高福利与东正底色屡屡引发欧债风波。"},"CYP":{"zh":"塞浦路斯","en":"Cyprus","lineage":"paleo","religion":"orthodox","block":"5. 东地中海希腊东正支脉","blood":"希腊根为主（北部受奥斯曼土耳其裔影响）","lang":"希腊语为主","relText":"东正教为主","note":"东地中海上的拜占庭希腊文化延续点，至今仍留有希腊裔与土耳其裔分治断层。"},"SRB":{"zh":"塞尔维亚","en":"Serbia","lineage":"slavic","religion":"orthodox","block":"5. 巴尔干东正教核心","blood":"南斯拉夫人（与克/波黑同文同种）","lang":"南斯拉夫语（西里尔字母）","relText":"东正教","note":"1389年科索沃血战是其民族“崖山”；同为南斯拉夫却因东正教底色天然亲俄、与克罗地亚撕裂。"},"MNE":{"zh":"黑山","en":"Montenegro","lineage":"slavic","religion":"orthodox","block":"5. 巴尔干东正教圈","blood":"南斯拉夫人","lang":"南斯拉夫语","relText":"东正教为主","note":"亚得里亚海畔的南斯拉夫东正教山国，历史上依托险峻山地顽强抵御奥斯曼。"},"MKD":{"zh":"北马其顿","en":"North Macedonia","lineage":"slavic","religion":"orthodox","block":"5. 巴尔干东正教圈","blood":"南斯拉夫人为主（伴阿尔巴尼亚族少数派）","lang":"南斯拉夫语","relText":"东正教为主（伴伊斯兰少数派）","note":"巴尔干十字路口上的南斯拉夫东正教国家，长期受希腊、保加利亚与周边族群身份拉扯。"},"HRV":{"zh":"克罗地亚","en":"Croatia","lineage":"slavic","religion":"catholic","block":"6. 巴尔干天主教断层","blood":"南斯拉夫人（与塞尔维亚同文同种）","lang":"南斯拉夫语（拉丁字母）","relText":"天主教","note":"跟塞尔维亚长相、血统、口语几乎一致，只因信天主教、用拉丁字母，坚定倒向德国与欧盟。"},"SVN":{"zh":"斯洛文尼亚","en":"Slovenia","lineage":"slavic","religion":"catholic","block":"6. 巴尔干天主教断层","blood":"南斯拉夫人（长期受奥地利哈布斯堡管辖）","lang":"南斯拉夫语（拉丁字母）","relText":"天主教","note":"前南斯拉夫里最靠近中欧天主教圈的国家，解体时最先平稳脱身、最早融入欧盟与欧元区。"},"BIH":{"zh":"波黑","en":"Bosnia & Herz.","lineage":"slavic","religion":"mix_bih_3","block":"6. 欧洲火药桶 · 三教撕裂点","blood":"南斯拉夫人（穆族、塞族、克族血统高度同源）","lang":"南斯拉夫语（拉丁/西里尔并行）","relText":"三色断层：伊斯兰教（穆族）× 东正教（塞族）× 天主教（克族）","note":"奥斯曼五百年“米勒特制度”遗留的最狠断层：同文同种却因三大宗教在90年代爆发惨烈内战。"},"ALB":{"zh":"阿尔巴尼亚","en":"Albania","lineage":"paleo","religion":"islam","block":"6. 巴尔干古土著 · 伊斯兰飞地","blood":"伊利里亚古土著（非斯拉夫、非希腊）","lang":"阿尔巴尼亚语（独立印欧分支）","relText":"伊斯兰教为主（奥斯曼五百年统治遗产）","note":"巴尔干古老的伊利里亚后裔，在奥斯曼米勒特制度下大举改宗，成为欧洲腹地的伊斯兰飞地。"},"XKX":{"zh":"科索沃","en":"Kosovo","lineage":"paleo","religion":"islam","block":"6. 巴尔干火药桶核心","blood":"阿尔巴尼亚裔（伊利里亚古土著）占绝对多数","lang":"阿尔巴尼亚语为主","relText":"伊斯兰教为主","note":"塞尔维亚民族记忆里的1389圣地，却在奥斯曼五百年间迁入大批伊斯兰阿族，埋下六百年难拆之雷。"}};
+
+      var FILLS = {
+        lineage: {
+          latin: '#C9886B',
+          germanic: '#6B8BA4',
+          slavic: '#7E9A7A',
+          celtic: '#9D80A6',
+          baltic: '#CBB06A',
+          uralic: '#C06C68',
+          paleo: '#6FA3A0',
+          mix_ger_cel: 'url(#pat-mix_ger_cel)',
+          mix_ger_lat: 'url(#pat-mix_ger_lat)'
+        },
+        religion: {
+          catholic: '#CC9958',
+          protestant: '#5E839E',
+          orthodox: '#B8655E',
+          islam: '#6F9B7B',
+          mix_prot_cath: 'url(#pat-mix_prot_cath)',
+          mix_orth_cath: 'url(#pat-mix_orth_cath)',
+          mix_bih_3: 'url(#pat-mix_bih_3)'
+        }
+      };
+
+      var LEGENDS = {
+        lineage: {
+          title: '图例 · 早期血统与族群底盘（点击可筛选高亮）',
+          items: [
+            { key: 'latin', label: '拉丁 / 罗马化圈', bg: '#C9886B' },
+            { key: 'germanic', label: '日耳曼圈（含北欧维京）', bg: '#6B8BA4' },
+            { key: 'slavic', label: '斯拉夫圈（东/西/南）', bg: '#7E9A7A' },
+            { key: 'celtic', label: '凯尔特土著圈', bg: '#9D80A6' },
+            { key: 'baltic', label: '波罗的海圈', bg: '#CBB06A' },
+            { key: 'uralic', label: '乌拉尔“外星旁支”', bg: '#C06C68' },
+            { key: 'paleo', label: '希腊 / 古巴尔干土著', bg: '#6FA3A0' },
+            { key: 'mix_ger_cel', label: '双色斜纹：日耳曼 × 凯尔特（英）', bg: 'repeating-linear-gradient(135deg, #6B8BA4 0 4px, #9D80A6 4px 8px)' },
+            { key: 'mix_ger_lat', label: '双色斜纹：日耳曼 × 拉丁（比/瑞/卢）', bg: 'repeating-linear-gradient(135deg, #6B8BA4 0 4px, #C9886B 4px 8px)' }
+          ]
+        },
+        religion: {
+          title: '图例 · 三把宗教大剪刀与断层带（点击可筛选高亮）',
+          items: [
+            { key: 'catholic', label: '天主教圈', bg: '#CC9958' },
+            { key: 'protestant', label: '新教圈（含圣公会）', bg: '#5E839E' },
+            { key: 'orthodox', label: '东正教圈', bg: '#B8655E' },
+            { key: 'islam', label: '伊斯兰教飞地', bg: '#6F9B7B' },
+            { key: 'mix_prot_cath', label: '双色斜纹：新教 × 天主教（德/荷/瑞）', bg: 'repeating-linear-gradient(135deg, #5E839E 0 4px, #CC9958 4px 8px)' },
+            { key: 'mix_orth_cath', label: '双色斜纹：东正 × 天主（乌）', bg: 'repeating-linear-gradient(135deg, #B8655E 0 4px, #CC9958 4px 8px)' },
+            { key: 'mix_bih_3', label: '三色斜纹：伊 × 东 × 天（波黑）', bg: 'repeating-linear-gradient(135deg, #6F9B7B 0 3px, #B8655E 3px 6px, #CC9958 6px 9px)' }
+          ]
+        }
+      };
+
+      var state = {
+        mode: 'lineage',
+        showSchism: false,
+        filterKey: null,
+        pinnedCode: null
+      };
+
+      var countryEls = Array.prototype.slice.call(document.querySelectorAll('.country'));
+      var labelMap = {};
+      Array.prototype.slice.call(document.querySelectorAll('[data-label-code]')).forEach(function (el) {
+        labelMap[el.getAttribute('data-label-code')] = el;
+      });
+
+      var btnLineage = document.getElementById('btnLineage');
+      var btnReligion = document.getElementById('btnReligion');
+      var btnSchism = document.getElementById('btnSchism');
+      var schismLayer = document.getElementById('schismLayer');
+      var legendTitle = document.getElementById('legendTitle');
+      var legendItems = document.getElementById('legendItems');
+      var btnResetFilter = document.getElementById('btnResetFilter');
+
+      var detailIdle = document.getElementById('detailIdle');
+      var detailActive = document.getElementById('detailActive');
+      var dName = document.getElementById('dName');
+      var dEn = document.getElementById('dEn');
+      var dBlock = document.getElementById('dBlock');
+      var dBlood = document.getElementById('dBlood');
+      var dLang = document.getElementById('dLang');
+      var dRel = document.getElementById('dRel');
+      var dNote = document.getElementById('dNote');
+      var btnCloseDetail = document.getElementById('btnCloseDetail');
+
+      function applyMapFills() {
+        var palette = FILLS[state.mode];
+        countryEls.forEach(function (el) {
+          var code = el.getAttribute('data-code');
+          var cat = el.getAttribute('data-' + state.mode);
+          el.setAttribute('fill', palette[cat] || '#C8C5BC');
+
+          var dimmed = state.filterKey && cat !== state.filterKey;
+          el.classList.toggle('is-dimmed', !!dimmed);
+          el.classList.toggle('is-selected', state.pinnedCode === code);
+
+          var lbl = labelMap[code];
+          if (lbl) lbl.classList.toggle('is-dimmed', !!dimmed);
+        });
+      }
+
+      function renderLegend() {
+        var conf = LEGENDS[state.mode];
+        legendTitle.textContent = conf.title;
+        legendItems.innerHTML = '';
+        conf.items.forEach(function (item) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'legend-chip' + (state.filterKey === item.key ? ' is-active' : '');
+          btn.innerHTML = '<span class="swatch" style="background:' + item.bg + '"></span><span>' + item.label + '</span>';
+          btn.addEventListener('click', function () {
+            state.filterKey = (state.filterKey === item.key) ? null : item.key;
+            btnResetFilter.classList.toggle('show', !!state.filterKey);
+            applyMapFills();
+            renderLegend();
+            notifyHeight();
+          });
+          legendItems.appendChild(btn);
+        });
+        btnResetFilter.classList.toggle('show', !!state.filterKey);
+      }
+
+      function showDetail(code) {
+        var info = DATA[code];
+        if (!info) return;
+        dName.textContent = info.zh;
+        dEn.textContent = info.en;
+        dBlock.textContent = info.block;
+        dBlood.textContent = info.blood;
+        dLang.textContent = info.lang;
+        dRel.textContent = info.relText;
+        dNote.textContent = info.note;
+        detailIdle.style.display = 'none';
+        detailActive.classList.add('show');
+        notifyHeight();
+      }
+
+      function hideDetail() {
+        detailActive.classList.remove('show');
+        detailIdle.style.display = '';
+        notifyHeight();
+      }
+
+      function setMode(mode) {
+        state.mode = mode;
+        state.filterKey = null;
+        state.showSchism = (mode === 'religion');
+        btnLineage.classList.toggle('active', mode === 'lineage');
+        btnLineage.setAttribute('aria-selected', mode === 'lineage');
+        btnReligion.classList.toggle('active', mode === 'religion');
+        btnReligion.setAttribute('aria-selected', mode === 'religion');
+        updateSchismUI();
+        applyMapFills();
+        renderLegend();
+        notifyHeight();
+      }
+
+      function updateSchismUI() {
+        btnSchism.classList.toggle('active', state.showSchism);
+        btnSchism.setAttribute('aria-pressed', state.showSchism);
+        schismLayer.classList.toggle('is-hidden', !state.showSchism);
+      }
+
+      btnLineage.addEventListener('click', function () { setMode('lineage'); });
+      btnReligion.addEventListener('click', function () { setMode('religion'); });
+      btnSchism.addEventListener('click', function () {
+        state.showSchism = !state.showSchism;
+        updateSchismUI();
+      });
+
+      btnResetFilter.addEventListener('click', function () {
+        state.filterKey = null;
+        applyMapFills();
+        renderLegend();
+        notifyHeight();
+      });
+
+      btnCloseDetail.addEventListener('click', function () {
+        state.pinnedCode = null;
+        applyMapFills();
+        hideDetail();
+      });
+
+      Array.prototype.slice.call(document.querySelectorAll('.quick-chip')).forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var code = chip.getAttribute('data-pick');
+          state.pinnedCode = code;
+          applyMapFills();
+          showDetail(code);
+        });
+      });
+
+      var isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+
+      countryEls.forEach(function (el) {
+        var code = el.getAttribute('data-code');
+
+        if (!isTouchDevice) {
+          el.addEventListener('mouseenter', function () {
+            if (!state.pinnedCode) {
+              showDetail(code);
+            }
+          });
+          el.addEventListener('mouseleave', function () {
+            if (!state.pinnedCode) {
+              hideDetail();
+            }
+          });
+        }
+
+        el.addEventListener('click', function (e) {
+          e.stopPropagation();
+          if (state.pinnedCode === code) {
+            state.pinnedCode = null;
+            applyMapFills();
+            hideDetail();
+          } else {
+            state.pinnedCode = code;
+            applyMapFills();
+            showDetail(code);
+          }
+        });
+
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            el.click();
+          }
+        });
+      });
+
+      document.getElementById('europeSvg').addEventListener('click', function (e) {
+        if (!e.target.classList.contains('country') && state.pinnedCode) {
+          state.pinnedCode = null;
+          applyMapFills();
+          hideDetail();
+        }
+      });
+
+      var embedFrameId = (new URLSearchParams(window.location.search)).get('frameId') || 'europe-map';
+      function notifyHeight() {
+        if (!inIframe) return;
+        var shell = document.getElementById('kanluShell');
+        if (!shell) return;
+        var h = Math.ceil(shell.getBoundingClientRect().height);
+        try {
+          window.parent.postMessage({ type: 'kanlu-embed-resize', id: embedFrameId, height: h }, '*');
+        } catch (e) {}
+      }
+
+      if (typeof ResizeObserver !== 'undefined') {
+        var ro = new ResizeObserver(function () { notifyHeight(); });
+        ro.observe(document.getElementById('kanluShell'));
+      }
+      window.addEventListener('load', notifyHeight);
+      window.addEventListener('resize', notifyHeight);
+
+      var params = new URLSearchParams(window.location.search);
+      var initMode = params.get('mode') === 'religion' ? 'religion' : 'lineage';
+      setMode(initMode);
+    })();
+  </script>
+</body>
+</html>
