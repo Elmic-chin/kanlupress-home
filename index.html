@@ -2,1049 +2,2176 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>堪炉数字书房 · KANLU PRESS</title>
-  <meta name="description" content="堪炉数字书房（KANLU PRESS）——写字、读书，顺手做几件安静趁手的纯本地数字文具。" />
-  <meta name="theme-color" content="#F5F1E8" id="theme-color-meta" />
-  <link rel="icon" type="image/png" href="icon.png" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23213342'/%3E%3Crect x='8' y='8' width='48' height='48' rx='4' fill='none' stroke='%23C89646' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='serif' font-size='28' font-weight='600' fill='%23F5F0E7'%3E%E7%82%89%3C/text%3E%3Cpolygon points='45,44 51,44 48,49' fill='%23A8322A'/%3E%3C/svg%3E" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>堪炉 · 数字书房 | KANLU PRESS</title>
+  <meta name="description" content="堪炉数字书房（KANLU PRESS）——慢读、器物与清醒的常识。收录《日课志》及局、人、物、境四象限报刊文存。" />
+
   <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — 锁定「雾霭冰蓝」杂志色板 (严禁使用绿色)
+       ========================================================================== */
     :root {
-      --bg: #F5F1E8;
-      --bg-card: #FAF7F0;
-      --bg-subtle: #EDE7DA;
-      --ink: #2B2B28;
-      --ink-soft: #5C5850;
-      --ink-muted: #888276;
-      --rule: #D6CEBF;
-      --rule-strong: #2B2B28;
-      --blue: #213342;
-      --gold: #B8862D;
-      --gold-soft: rgba(184, 134, 45, 0.12);
-      --cinnabar: #A8322A;
-      --cinnabar-soft: rgba(168, 50, 42, 0.10);
-      --terracotta: #B85A3A;
-      --slate: #4A5256;
-      --btn-bg: #213342;
-      --btn-ink: #F5F1E8;
-      --btn-hover: #182631;
-      --shadow: 0 2px 10px rgba(43, 43, 40, 0.04);
-      --serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, "Times New Roman", serif;
-      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --bg-paper: #D8E2E8;           /* 雾霭冰蓝主纸底 */
+      --surface-frost: #EDF2F5;      /* 浅霜纸面卡片 */
+      --surface-white: #F8FAFB;      /* 净白高亮纸面 */
+      --ink-charcoal: #181A1C;       /* 炭黑刊头与主墨色 */
+      --ink-body: #2A2E32;           /* 正文深墨 */
+      --ink-muted: #535C64;          /* 次级说明文字 */
+      --ink-faint: #77828C;          /* 元数据浅墨 */
+      --accent-gold: #B88A44;        /* 炉金主强调色 */
+      --accent-ochre: #C87D32;       /* 赭黄次强调色 */
+      --accent-gold-soft: rgba(184, 138, 68, 0.14);
+      --border-hairline: rgba(24, 26, 28, 0.14);
+      --border-strong: rgba(24, 26, 28, 0.32);
+      --masthead-text: #F2F4F6;
+      --masthead-muted: #9AA2AA;
+      --masthead-line: rgba(242, 244, 246, 0.16);
+
+      /* 零外部字体依赖：瞬时加载的中英文衬线/无衬线系统栈 */
+      --font-serif: "Songti SC", "Noto Serif SC", "STSong", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+      --sidebar-width: 260px;
+      --radius-sm: 4px;
+      --radius-md: 6px;
     }
 
-    [data-theme="night"] {
-      --bg: #1B1D1E;
-      --bg-card: #232628;
-      --bg-subtle: #2A2E30;
-      --ink: #E5DFD3;
-      --ink-soft: #B5AEA2;
-      --ink-muted: #847E73;
-      --rule: #383C3E;
-      --rule-strong: #C89646;
-      --blue: #7FA0BA;
-      --gold: #D4A653;
-      --gold-soft: rgba(212, 166, 83, 0.14);
-      --cinnabar: #CF5B52;
-      --cinnabar-soft: rgba(207, 91, 82, 0.15);
-      --terracotta: #D17B5C;
-      --slate: #9AA5AA;
-      --btn-bg: #C89646;
-      --btn-ink: #1B1D1E;
-      --btn-hover: #D8AB5E;
-      --shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
-    }
-
-    * {
+    /* ==========================================================================
+       2. BASE & PAPER GRAIN
+       ========================================================================== */
+    *, *::before, *::after {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
     }
 
     html {
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
       scroll-behavior: smooth;
+      background-color: var(--bg-paper);
+      color: var(--ink-charcoal);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
     }
 
     body {
-      background-color: var(--bg);
-      color: var(--ink);
-      font-family: var(--sans);
-      line-height: 1.75;
+      margin: 0;
       min-height: 100vh;
-      transition: background-color 0.28s ease, color 0.28s ease;
-      background-image: radial-gradient(rgba(136, 130, 118, 0.08) 0.6px, transparent 0.6px);
-      background-size: 18px 18px;
+      background-color: var(--bg-paper);
+      /* 细腻矿物纸纹质感 */
+      background-image:
+        radial-gradient(rgba(24, 26, 28, 0.032) 1px, transparent 0),
+        radial-gradient(rgba(255, 255, 255, 0.25) 1px, transparent 0);
+      background-size: 22px 22px;
+      background-position: 0 0, 11px 11px;
+      color: var(--ink-body);
+      line-height: 1.65;
+      overflow-x: hidden;
     }
 
-    .wx-tip {
-      display: none;
-      background: var(--blue);
-      color: #F5F1E8;
-      font-size: 12.5px;
-      padding: 9px 16px;
-      text-align: center;
-      line-height: 1.5;
-      border-bottom: 2px solid var(--gold);
-    }
-    [data-theme="night"] .wx-tip {
-      background: #283642;
-      color: #EFE9DC;
-    }
-    .wx-tip.show {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-    }
-    .wx-tip button {
-      background: transparent;
-      border: 1px solid rgba(245, 241, 232, 0.45);
+    a {
       color: inherit;
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 2px;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
       cursor: pointer;
-      flex-shrink: 0;
     }
 
-    .page {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 28px 20px 56px;
-    }
-
-    @media (min-width: 720px) {
-      .page {
-        padding: 44px 36px 72px;
-      }
-    }
-
-    .masthead {
-      display: flex;
+    /* ==========================================================================
+       3. WECHAT IN-APP BROWSER TIP BAR
+       ========================================================================== */
+    .wechat-bar {
+      display: none; /* 默认隐藏，检测到微信内置浏览器时由 JS 设为 flex */
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background-color: var(--ink-charcoal);
+      color: var(--masthead-text);
+      border-bottom: 2px solid var(--accent-gold);
+      padding: 10px 16px;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 16px;
-      border-bottom: 2px solid var(--rule-strong);
-      position: relative;
-    }
-    .masthead::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -5px;
-      height: 1px;
-      background: var(--rule);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
       gap: 12px;
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .brand-icon-wrap {
-      width: 40px;
-      height: 40px;
-      border-radius: 6px;
-      overflow: hidden;
-      flex-shrink: 0;
-      border: 1px solid var(--rule);
-      background: #213342;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-    .brand-icon-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .brand-fallback {
-      display: none;
-      width: 100%;
-      height: 100%;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--serif);
-      font-size: 20px;
-      font-weight: 600;
-      color: #F5F0E7;
-      position: relative;
-    }
-    .brand-fallback::after {
-      content: "";
-      position: absolute;
-      right: 5px;
-      bottom: 5px;
-      width: 0;
-      height: 0;
-      border-left: 3.5px solid transparent;
-      border-right: 3.5px solid transparent;
-      border-top: 5px solid #A8322A;
-    }
-    .brand-icon-wrap.is-fallback img {
-      display: none;
-    }
-    .brand-icon-wrap.is-fallback .brand-fallback {
-      display: flex;
-    }
-
-    .brand-text h1 {
-      font-family: var(--serif);
-      font-size: 19px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      line-height: 1.25;
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-    }
-    .brand-tri {
-      display: inline-block;
-      width: 0;
-      height: 0;
-      border-left: 4px solid transparent;
-      border-right: 4px solid transparent;
-      border-top: 6px solid var(--cinnabar);
-      vertical-align: 1px;
-    }
-    .brand-sub {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      letter-spacing: 0.18em;
-      color: var(--ink-muted);
-      text-transform: uppercase;
-      margin-top: 2px;
-    }
-
-    .mast-right {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .issue-tag {
-      display: none;
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      color: var(--ink-muted);
-    }
-    @media (min-width: 600px) {
-      .issue-tag {
-        display: inline-block;
-      }
-    }
-
-    .theme-btn {
-      appearance: none;
-      background: var(--bg-subtle);
-      color: var(--ink);
-      border: 1px solid var(--rule);
-      padding: 6px 12px;
-      border-radius: 3px;
-      font-family: var(--sans);
       font-size: 12px;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
-    .theme-btn:hover {
-      border-color: var(--gold);
-    }
-    .theme-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--gold);
-      display: inline-block;
     }
 
-    .hero {
-      padding: 36px 0 32px;
-      border-bottom: 1px solid var(--rule);
-    }
-    @media (min-width: 720px) {
-      .hero {
-        padding: 48px 0 40px;
-      }
+    .wechat-bar.is-visible {
+      display: flex;
     }
 
-    .eyebrow {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      color: var(--gold);
-      text-transform: uppercase;
-      margin-bottom: 14px;
+    .wechat-bar-text {
       display: flex;
       align-items: center;
       gap: 8px;
-    }
-    .eyebrow::before {
-      content: "";
-      width: 18px;
-      height: 2px;
-      background: var(--cinnabar);
-      display: inline-block;
+      line-height: 1.4;
     }
 
-    .hero-title {
-      font-family: var(--serif);
-      font-size: clamp(24px, 4.4vw, 34px);
-      font-weight: 700;
-      line-height: 1.42;
-      letter-spacing: 0.03em;
-      max-width: 24em;
-      margin-bottom: 16px;
+    .wechat-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent-gold);
+      flex-shrink: 0;
     }
 
-    .hero-desc {
-      font-size: 15px;
-      color: var(--ink-soft);
-      max-width: 38em;
-      line-height: 1.85;
-    }
-
-    .principles {
+    .wechat-bar-actions {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px 22px;
-      margin-top: 22px;
-      padding-top: 18px;
-      border-top: 1px dashed var(--rule);
-      font-size: 12.5px;
-      color: var(--ink-muted);
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
     }
-    .principles span {
+
+    .btn-wechat-copy {
+      background-color: var(--accent-gold);
+      color: #181A1C;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .btn-wechat-close {
+      background: transparent;
+      color: var(--masthead-muted);
+      border: 1px solid var(--masthead-line);
+      border-radius: var(--radius-sm);
+      width: 26px;
+      height: 26px;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-    }
-    .principles span::before {
-      content: "■";
-      font-size: 7px;
-      color: var(--gold);
+      justify-content: center;
+      font-size: 15px;
+      line-height: 1;
     }
 
-    .section {
-      padding: 34px 0;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .section-head {
+    /* ==========================================================================
+       4. MOBILE / TABLET TOP BAR (< 1024px)
+       ========================================================================== */
+    .mobile-topbar {
       display: flex;
-      align-items: baseline;
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background-color: var(--ink-charcoal);
+      color: var(--masthead-text);
+      border-bottom: 1px solid var(--masthead-line);
+      padding: 0 16px;
+      height: 52px;
+      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 22px;
     }
-    .section-title {
-      font-family: var(--serif);
+
+    .mobile-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mobile-brand-name {
+      font-family: var(--font-serif);
       font-size: 18px;
       font-weight: 700;
       letter-spacing: 0.08em;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .section-title::before {
-      content: "";
-      width: 3px;
-      height: 16px;
-      background: var(--blue);
-      display: inline-block;
-    }
-    .section-en {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      color: var(--ink-muted);
-      text-transform: uppercase;
     }
 
-    .tools-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
-    @media (min-width: 720px) {
-      .tools-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
-      }
-      .tool-card.featured {
-        grid-column: span 2;
-      }
-    }
-
-    .tool-card {
-      background: var(--bg-card);
-      border: 1px solid var(--rule);
-      border-radius: 4px;
-      padding: 22px 22px 20px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-    .tool-card.featured {
-      border-top: 3px solid var(--blue);
-    }
-    .tool-card.featured:hover {
-      border-color: var(--gold);
-      border-top-color: var(--blue);
-    }
-    .tool-card.upcoming {
-      background: transparent;
-      border-style: dashed;
-      box-shadow: none;
-      opacity: 0.86;
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .card-num {
-      font-family: var(--mono);
+    .mobile-menu-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--masthead-line);
+      color: var(--masthead-text);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
       font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      color: var(--gold);
-    }
-    .badge {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      letter-spacing: 0.08em;
-      padding: 2px 8px;
-      border-radius: 2px;
-    }
-    .badge-live {
-      background: var(--cinnabar-soft);
-      color: var(--cinnabar);
-      font-weight: 600;
-    }
-    .badge-soon {
-      background: var(--bg-subtle);
-      color: var(--ink-muted);
-    }
-
-    .card-title {
-      font-family: var(--serif);
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      margin-bottom: 4px;
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .card-title-en {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 400;
-      color: var(--ink-muted);
-      letter-spacing: 0.1em;
-    }
-
-    .card-desc {
-      font-size: 14.5px;
-      color: var(--ink-soft);
-      margin-top: 8px;
-      line-height: 1.8;
-    }
-
-    .feature-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 16px;
-    }
-    .feature-tags span {
-      font-size: 12px;
-      color: var(--ink-soft);
-      background: var(--bg-subtle);
-      padding: 3px 9px;
-      border-radius: 2px;
-      border: 1px solid var(--rule);
-    }
-
-    .card-actions {
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1px solid var(--rule);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .btn-primary {
       display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--btn-bg);
-      color: var(--btn-ink);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      padding: 9px 18px;
-      border-radius: 3px;
-      border: 1px solid transparent;
-      transition: background-color 0.2s ease;
-    }
-    .btn-primary:hover {
-      background: var(--btn-hover);
-    }
-
-    .btn-ghost {
-      appearance: none;
-      background: transparent;
-      color: var(--ink);
-      border: 1px solid var(--rule);
-      font-family: var(--sans);
-      font-size: 13px;
-      padding: 8px 14px;
-      border-radius: 3px;
-      cursor: pointer;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
-    .btn-ghost:hover {
-      border-color: var(--gold);
-      background: var(--bg-subtle);
-    }
-
-    .url-code {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--ink-muted);
-      letter-spacing: 0.03em;
-    }
-
-    .upcoming-note {
-      margin-top: 14px;
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--ink-muted);
-    }
-
-    .quad-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    @media (min-width: 720px) {
-      .quad-grid {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 14px;
-      }
-    }
-
-    .quad-item {
-      background: var(--bg-card);
-      border: 1px solid var(--rule);
-      border-top-width: 2.5px;
-      border-radius: 3px;
-      padding: 15px 14px;
-    }
-    .quad-ju { border-top-color: #213342; }
-    .quad-ren { border-top-color: #B85A3A; }
-    .quad-wu { border-top-color: #B8862D; }
-    .quad-jing { border-top-color: #4A5256; }
-    [data-theme="night"] .quad-ju { border-top-color: #7FA0BA; }
-    [data-theme="night"] .quad-ren { border-top-color: #D17B5C; }
-    [data-theme="night"] .quad-wu { border-top-color: #D4A653; }
-    [data-theme="night"] .quad-jing { border-top-color: #9AA5AA; }
-
-    .quad-name {
-      font-family: var(--serif);
-      font-size: 15.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      margin-bottom: 6px;
-      display: flex;
       align-items: center;
       gap: 6px;
     }
-    .quad-char {
-      font-size: 12px;
-      padding: 1px 5px;
-      border-radius: 2px;
-      background: var(--bg-subtle);
-      color: var(--ink-soft);
-      font-weight: 600;
-    }
-    .quad-desc {
-      font-size: 12.8px;
-      color: var(--ink-soft);
-      line-height: 1.65;
-    }
 
-    .contact-box {
-      background: var(--bg-card);
-      border: 1px solid var(--rule);
-      border-radius: 4px;
-      padding: 24px 22px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 22px;
-      align-items: center;
-    }
-    @media (min-width: 680px) {
-      .contact-box {
-        grid-template-columns: 1.45fr 1fr;
-        padding: 28px 28px;
-      }
-    }
-
-    .contact-title {
-      font-family: var(--serif);
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      margin-bottom: 10px;
-    }
-    .contact-text {
-      font-size: 14.5px;
-      color: var(--ink-soft);
-      line-height: 1.85;
-      margin-bottom: 14px;
-    }
-    .contact-hint {
-      font-size: 13px;
-      color: var(--ink-muted);
-      background: var(--bg-subtle);
-      border-left: 2.5px solid var(--gold);
-      padding: 9px 12px;
-      margin-bottom: 18px;
-      line-height: 1.65;
-    }
-
-    .qr-panel {
+    /* 移动端便捷象限快捷条 */
+    .mobile-quad-strip {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid var(--rule);
-      background: var(--bg);
-      border-radius: 4px;
-      padding: 18px;
-      text-align: center;
+      overflow-x: auto;
+      gap: 6px;
+      padding: 10px 16px;
+      background-color: var(--surface-frost);
+      border-bottom: 1px solid var(--border-hairline);
+      -webkit-overflow-scrolling: touch;
     }
-    .qr-panel img {
-      width: 148px;
-      height: 148px;
-      object-fit: contain;
-      border-radius: 2px;
-      background: #FFFFFF;
-      padding: 6px;
-      border: 1px solid var(--rule);
+
+    .mobile-quad-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mobile-quad-pill {
+      flex-shrink: 0;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--surface-white);
+      color: var(--ink-muted);
+      border-radius: var(--radius-sm);
+      padding: 5px 12px;
+      font-size: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .mobile-quad-pill.active {
+      background-color: var(--ink-charcoal);
+      color: var(--masthead-text);
+      border-color: var(--ink-charcoal);
+    }
+
+    /* ==========================================================================
+       5. MAIN TWO-COLUMN EDITORIAL SHELL
+       ========================================================================== */
+    .page-shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* 侧边栏遮罩（移动端抽屉） */
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 26, 28, 0.55);
+      z-index: 48;
+    }
+
+    .sidebar-backdrop.open {
       display: block;
     }
-    .qr-caption {
-      margin-top: 10px;
-      font-size: 12px;
-      color: var(--ink-muted);
-      letter-spacing: 0.05em;
+
+    /* 左侧固定页边栏 */
+    .sidebar {
+      width: var(--sidebar-width);
+      flex-shrink: 0;
+      background-color: var(--bg-paper);
+      border-right: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 50;
+      overflow-y: auto;
+      transform: translateX(-100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .qr-fallback {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 8px;
-      width: 100%;
+    .sidebar.open {
+      transform: translateX(0);
     }
-    .qr-panel.is-fallback img,
-    .qr-panel.is-fallback .qr-img-caption {
-      display: none;
+
+    .sidebar-section {
+      padding: 22px 20px;
+      border-bottom: 1px solid var(--border-hairline);
     }
-    .qr-panel.is-fallback .qr-fallback {
+
+    .brand-header {
       display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
     }
-    .seal-box {
-      width: 72px;
-      height: 72px;
-      border: 2px solid var(--cinnabar);
-      border-radius: 4px;
+
+    .brand-lockup {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-family: var(--serif);
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
       font-size: 26px;
       font-weight: 700;
-      color: var(--cinnabar);
+      line-height: 1.1;
       letter-spacing: 0.08em;
-      margin-bottom: 12px;
-      background: var(--cinnabar-soft);
+      color: var(--ink-charcoal);
+      margin: 0;
     }
-    .qr-fallback-name {
-      font-family: var(--serif);
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      margin-bottom: 4px;
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      color: var(--ink-faint);
+      margin-top: 4px;
+      text-transform: uppercase;
     }
-    .qr-fallback-sub {
+
+    .brand-tagline {
+      margin: 14px 0 0;
       font-size: 12px;
+      line-height: 1.7;
       color: var(--ink-muted);
     }
 
-    .footer {
-      padding-top: 28px;
+    .sidebar-close-btn {
+      background: transparent;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      color: var(--ink-charcoal);
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    /* 四象限筛选导航 */
+    .sidebar-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--ink-faint);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .quad-nav {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .quad-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--ink-body);
+      font-size: 13px;
+      text-align: left;
+      transition: all 0.18s ease;
+      position: relative;
+    }
+
+    .quad-btn:hover {
+      background-color: var(--surface-frost);
+      border-color: var(--border-hairline);
+    }
+
+    .quad-btn.active {
+      background-color: var(--surface-white);
+      border-color: var(--border-hairline);
+      color: var(--ink-charcoal);
+      font-weight: 600;
+      box-shadow: inset 3px 0 0 var(--accent-gold);
+    }
+
+    .quad-char {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      margin-right: 6px;
+      color: var(--ink-charcoal);
+    }
+
+    .quad-desc {
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+
+    .quad-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-faint);
+    }
+
+    /* 侧边栏《日课志》直达卡 */
+    .rikezhi-quick-card {
+      display: block;
+      background-color: var(--surface-frost);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .rikezhi-quick-card:hover {
+      background-color: var(--surface-white);
+      border-color: var(--accent-gold);
+    }
+
+    .badge-gold {
+      display: inline-block;
+      background-color: var(--accent-gold);
+      color: #181A1C;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+
+    .rikezhi-quick-title {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-charcoal);
+      margin: 8px 0 4px;
+    }
+
+    .rikezhi-quick-meta {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .rikezhi-quick-links {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+    }
+
+    .rikezhi-quick-links a {
+      color: var(--accent-ochre);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* 底部公众号联络与二维码兜底卡 */
+    .wechat-card {
+      background-color: var(--surface-frost);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .wechat-qr-box {
+      width: 100%;
+      background-color: var(--surface-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .wechat-qr-img {
+      width: 112px;
+      height: 112px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .wechat-qr-fallback {
+      display: none; /* 图片加载失败时由 onerror 显示 */
+      padding: 8px 4px;
+    }
+
+    .wechat-qr-fallback-seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid var(--accent-gold);
+      color: var(--accent-gold);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 16px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+    }
+
+    .wechat-qr-fallback-title {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-charcoal);
+      margin: 0;
+    }
+
+    .wechat-qr-fallback-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin: 4px 0 0;
+    }
+
+    .btn-copy-wechat {
+      width: 100%;
+      background-color: var(--ink-charcoal);
+      color: var(--masthead-text);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-copy-wechat:hover {
+      opacity: 0.9;
+    }
+
+    .wechat-card-note {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin: 10px 0 0;
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       6. RIGHT MAGAZINE MAIN CANVAS
+       ========================================================================== */
+    .main-canvas {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Monocle 炭黑刊头 */
+    .masthead {
+      background-color: var(--ink-charcoal);
+      color: var(--masthead-text);
+    }
+
+    .masthead-top {
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--masthead-line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .masthead-title {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .masthead-accent-bar {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent-gold);
+    }
+
+    .masthead-issue {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--masthead-muted);
+      text-transform: uppercase;
+    }
+
+    /* 01 / 02 / 03 三栏编号导读条 */
+    .guide-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .guide-item {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--masthead-line);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: background-color 0.2s ease;
+    }
+
+    .guide-item:hover {
+      background-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .guide-num {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent-gold);
+      line-height: 1.1;
+    }
+
+    .guide-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--masthead-muted);
+      text-transform: uppercase;
+    }
+
+    .guide-title {
+      font-size: 13px;
+      font-weight: 500;
+      margin-top: 3px;
+      color: var(--masthead-text);
+    }
+
+    /* ==========================================================================
+       7. SECTION 01 — 《日课志》杂志专题跨页
+       ========================================================================== */
+    .feature-spread {
+      padding: 32px 24px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .spread-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .section-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--ink-faint);
+      text-transform: uppercase;
+    }
+
+    .spread-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 2.8vw, 30px);
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--ink-charcoal);
+      margin: 0 0 14px;
+    }
+
+    .spread-lead {
+      font-size: 14px;
+      line-height: 1.85;
+      color: var(--ink-muted);
+      margin: 0 0 22px;
+    }
+
+    .spread-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background-color: var(--ink-charcoal);
+      color: var(--masthead-text);
+      border: 1px solid var(--ink-charcoal);
+      border-radius: var(--radius-sm);
+      padding: 11px 20px;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-white);
+      color: var(--ink-charcoal);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 11px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-gold);
+      background-color: var(--surface-frost);
+    }
+
+    /* 右侧交互式《日课志》微件 */
+    .rikezhi-widget {
+      background-color: var(--surface-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      box-shadow: 5px 5px 0 rgba(24, 26, 28, 0.06);
+      overflow: hidden;
+    }
+
+    .widget-topbar {
+      background-color: var(--surface-frost);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .widget-title {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-charcoal);
+    }
+
+    /* 炉金连续专注徽章（严禁绿色） */
+    .streak-badge {
+      background-color: var(--accent-gold-soft);
+      color: var(--accent-ochre);
+      border: 1px solid rgba(184, 138, 68, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 2px 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .timer-block {
+      padding: 20px 16px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .timer-status {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--ink-faint);
+      text-transform: uppercase;
+    }
+
+    .timer-display {
+      font-family: var(--font-mono);
+      font-size: 40px;
+      font-weight: 600;
+      color: var(--ink-charcoal);
+      letter-spacing: 0.04em;
+      margin: 6px 0 14px;
+      line-height: 1.1;
+    }
+
+    .timer-controls {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-timer {
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface-frost);
+      color: var(--ink-charcoal);
+      border-radius: var(--radius-sm);
+      padding: 6px 14px;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      transition: all 0.18s ease;
+    }
+
+    .btn-timer.is-running {
+      background-color: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: #181A1C;
+      font-weight: 600;
+    }
+
+    /* 读书灵感随手记 */
+    .notes-block {
+      padding: 16px;
+      background-color: var(--surface-frost);
+    }
+
+    .notes-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-charcoal);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .notes-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .notes-input {
+      flex: 1;
+      min-width: 0;
+      background-color: var(--surface-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--ink-charcoal);
+      font-family: inherit;
+    }
+
+    .notes-input:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+    }
+
+    .btn-note-add {
+      background-color: var(--ink-charcoal);
+      color: var(--masthead-text);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 0 14px;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .notes-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    .note-card {
+      background-color: var(--surface-white);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--accent-gold);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--ink-body);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .note-meta {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-faint);
+      margin-top: 4px;
+    }
+
+    .btn-note-del {
+      background: transparent;
+      border: none;
+      color: var(--ink-faint);
+      font-size: 14px;
+      line-height: 1;
+      padding: 2px 4px;
+    }
+
+    .btn-note-del:hover {
+      color: var(--accent-ochre);
+    }
+
+    /* ==========================================================================
+       8. SECTION 02 — 堪炉文存 (报刊式目录)
+       ========================================================================== */
+    .directory-section {
+      padding: 32px 24px 44px;
+      flex: 1;
+    }
+
+    .directory-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .directory-title {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink-charcoal);
+      margin: 4px 0 0;
+    }
+
+    .directory-status {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-reset-filter {
+      background: transparent;
+      border: none;
+      color: var(--accent-ochre);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      padding: 0;
+    }
+
+    .article-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--border-hairline);
+      border-left: 1px solid var(--border-hairline);
+      background-color: var(--surface-frost);
+    }
+
+    .article-card {
+      border-right: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .article-card:hover {
+      background-color: var(--surface-white);
+    }
+
+    .article-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .article-tags {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quad-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      background-color: var(--ink-charcoal);
+      color: var(--accent-gold);
+      font-family: var(--font-serif);
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 3px;
+    }
+
+    .column-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-ochre);
+      letter-spacing: 0.04em;
+    }
+
+    .article-date {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-faint);
+    }
+
+    .article-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--ink-charcoal);
+      margin: 0 0 10px;
+    }
+
+    .article-card:hover .article-title {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+    }
+
+    .article-excerpt {
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .article-footer {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .article-index {
+      color: var(--ink-faint);
+    }
+
+    .article-readmore {
+      color: var(--accent-ochre);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       9. SECTION 03 — FOOTER & COLOPHON
+       ========================================================================== */
+    .colophon {
+      border-top: 1px solid var(--border-hairline);
+      background-color: var(--surface-frost);
+      padding: 24px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px 18px;
-      font-size: 12px;
-      color: var(--ink-muted);
-    }
-    .footer-brand {
-      font-family: var(--mono);
-      letter-spacing: 0.12em;
-    }
-    .footer-meta {
-      display: flex;
-      flex-wrap: wrap;
       gap: 14px;
     }
 
-    .toast {
+    .colophon-brand {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-charcoal);
+    }
+
+    .colophon-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .colophon-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-faint);
+    }
+
+    .colophon-links a,
+    .colophon-links button {
+      background: transparent;
+      border: none;
+      color: var(--ink-charcoal);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      padding: 0;
+    }
+
+    /* ==========================================================================
+       10. MAGAZINE READING MODAL
+       ========================================================================== */
+    .modal-backdrop {
       position: fixed;
-      left: 50%;
-      bottom: 28px;
-      transform: translateX(-50%) translateY(16px);
-      background: #213342;
-      color: #F5F1E8;
-      font-size: 13px;
-      padding: 9px 18px;
-      border-radius: 3px;
-      border-bottom: 2px solid #C89646;
+      inset: 0;
+      z-index: 70;
+      background-color: rgba(24, 26, 28, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-      z-index: 99;
-      white-space: nowrap;
+      transition: opacity 0.22s ease;
     }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      background-color: var(--surface-white);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      width: 100%;
+      max-width: 860px;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(24, 26, 28, 0.28);
+      transform: translateY(12px);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0);
+    }
+
+    .modal-header {
+      padding: 14px 20px;
+      background-color: var(--surface-frost);
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-body {
+      padding: 24px 24px 28px;
+      overflow-y: auto;
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: clamp(20px, 2.5vw, 25px);
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink-charcoal);
+      margin: 0 0 12px;
+    }
+
+    .modal-deck {
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.75;
+      padding-bottom: 18px;
+      margin: 0 0 20px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .modal-paragraphs p {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.95;
+      color: var(--ink-body);
+      margin: 0 0 16px;
+      text-align: justify;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      background-color: var(--surface-frost);
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-close-btn {
+      background: transparent;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      width: 30px;
+      height: 30px;
+      font-size: 18px;
+      color: var(--ink-charcoal);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       11. TOAST NOTIFICATION
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 80;
+      background-color: var(--ink-charcoal);
+      color: var(--masthead-text);
+      border-left: 3px solid var(--accent-gold);
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font-size: 12px;
+      box-shadow: 0 8px 24px rgba(24, 26, 28, 0.25);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+
     .toast.show {
       opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       12. RESPONSIVE BREAKPOINTS (Tablet / Foldable >= 768px, Desktop >= 1024px)
+       ========================================================================== */
+    @media (min-width: 768px) {
+      .guide-strip {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .guide-item {
+        border-bottom: none;
+        border-right: 1px solid var(--masthead-line);
+      }
+      .guide-item:last-child {
+        border-right: none;
+      }
+      .article-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .feature-spread,
+      .directory-section,
+      .colophon {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .mobile-topbar,
+      .mobile-quad-strip,
+      .sidebar-close-btn {
+        display: none;
+      }
+      .sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        transform: translateX(0);
+      }
+      .spread-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 36px;
+      }
+      .masthead-top {
+        padding: 28px 36px;
+      }
+      .feature-spread,
+      .directory-section,
+      .colophon {
+        padding-left: 36px;
+        padding-right: 36px;
+      }
     }
   </style>
 </head>
-<body>
-  <div class="wx-tip" id="wx-tip">
-    <span>如使用《日课志》长期记录，建议点右上角「在浏览器打开」并添加到桌面，避免微信清理缓存。</span>
-    <button type="button" id="wx-close">知道了</button>
+<body id="top">
+
+  <!-- ========================================================================
+       1. 微信内置浏览器提示条 (JS 自动检测 MicroMessenger 后显示)
+       ======================================================================== -->
+  <div id="wechat-tip-bar" class="wechat-bar" role="region" aria-label="微信浏览器提示">
+    <div class="wechat-bar-text">
+      <span class="wechat-dot"></span>
+      <span>当前在微信内打开 · 点右上角「···」选在浏览器打开体验更佳</span>
+    </div>
+    <div class="wechat-bar-actions">
+      <button type="button" class="btn-wechat-copy" onclick="copyCurrentUrl()">复制网址</button>
+      <button type="button" class="btn-wechat-close" onclick="closeWechatBar()" aria-label="关闭提示">×</button>
+    </div>
   </div>
 
-  <div class="page">
-    <header class="masthead">
-      <a class="brand" href="/">
-        <div class="brand-icon-wrap" id="brand-icon-wrap">
-          <img src="icon.png" alt="堪炉数字书房" onerror="document.getElementById('brand-icon-wrap').classList.add('is-fallback')" />
-          <div class="brand-fallback" aria-hidden="true">炉</div>
-        </div>
-        <div class="brand-text">
-          <h1>堪炉数字书房<span class="brand-tri" aria-hidden="true"></span></h1>
-          <div class="brand-sub">KANLU PRESS · DIGITAL STUDY</div>
-        </div>
-      </a>
+  <!-- ========================================================================
+       2. 移动端 / 折叠屏顶部导航条 (< 1024px 显示)
+       ======================================================================== -->
+  <header class="mobile-topbar">
+    <div class="mobile-brand">
+      <!-- 斗拱/宋炉极简 SVG 徽标 -->
+      <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="28" height="28" rx="3" stroke="#B88A44" stroke-width="1.8"/>
+        <path d="M8 10H24M11 10V14H21V10M7 18H25M10 18L11.5 24H20.5L22 18" stroke="#B88A44" stroke-width="1.8" stroke-linecap="square"/>
+      </svg>
+      <span class="mobile-brand-name">堪炉 · 数字书房</span>
+    </div>
+    <button type="button" class="mobile-menu-btn" onclick="openSidebar()">
+      <span>目录与公众号</span>
+    </button>
+  </header>
 
-      <div class="mast-right">
-        <span class="issue-tag">EST. 2026 · VOL. 01</span>
-        <button type="button" class="theme-btn" id="theme-toggle" aria-label="切换阅读模式">
-          <span class="theme-dot"></span>
-          <span id="theme-label">松烟夜读</span>
-        </button>
-      </div>
-    </header>
+  <!-- 移动端四象限快捷筛选条 -->
+  <div class="mobile-quad-strip" id="mobile-quad-strip" aria-label="四象限快捷筛选">
+    <button type="button" class="mobile-quad-pill active" data-filter="all">全部</button>
+    <button type="button" class="mobile-quad-pill" data-filter="局">局 · 时局与历史</button>
+    <button type="button" class="mobile-quad-pill" data-filter="人">人 · 人物与世相</button>
+    <button type="button" class="mobile-quad-pill" data-filter="物">物 · 器物与经济</button>
+    <button type="button" class="mobile-quad-pill" data-filter="境">境 · 夜话与心境</button>
+  </div>
 
-    <section class="hero">
-      <div class="eyebrow">INDEX · 案头小具与纸页之间</div>
-      <h2 class="hero-title">写字、读书，顺手做几件安静趁手的数字文具。</h2>
-      <p class="hero-desc">
-        这里不卖焦虑，也不做臃肿软件。所有工具都是日常看书、写稿时为自己顺手打磨的小物件——无广告、免注册、断网可用，数据只留在你自己的设备里。既然挂出来了，便留一扇门给同好自取。
-      </p>
-      <div class="principles">
-        <span>100% 浏览器本地存储</span>
-        <span>零广告 · 零账号注册</span>
-        <span>旧刊纸护眼 · 松烟夜读</span>
-        <span>支持离线添加到主屏幕</span>
-      </div>
-    </section>
+  <!-- 移动端侧边栏遮罩 -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop" onclick="closeSidebar()"></div>
 
-    <section class="section" id="tools">
-      <div class="section-head">
-        <h3 class="section-title">案头工具架</h3>
-        <span class="section-en">DIGITAL TOOLKIT</span>
-      </div>
+  <!-- ========================================================================
+       3. 双栏杂志主体布局 (左侧固定页边栏 + 右侧主刊面)
+       ======================================================================== -->
+  <div class="page-shell">
 
-      <div class="tools-grid">
-        <article class="tool-card featured">
-          <div>
-            <div class="card-top">
-              <span class="card-num">NO. 01</span>
-              <span class="badge badge-live">LIVE · 已上线</span>
+    <!-- 左侧页边栏 -->
+    <aside id="sidebar" class="sidebar" aria-label="堪炉页边栏导航">
+      <div>
+        <!-- 品牌刊标 -->
+        <div class="sidebar-section">
+          <div class="brand-header">
+            <div class="brand-lockup">
+              <!-- 斗拱 / 宋炉极简几何 SVG -->
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-label="堪炉斗拱炉印">
+                <rect x="2" y="2" width="32" height="32" rx="4" fill="#181A1C"/>
+                <path d="M9 11H27" stroke="#B88A44" stroke-width="2" stroke-linecap="square"/>
+                <path d="M12.5 11V15.5H23.5V11" stroke="#B88A44" stroke-width="1.8"/>
+                <path d="M8 20H28" stroke="#B88A44" stroke-width="2" stroke-linecap="square"/>
+                <path d="M11 20L12.8 26.5H23.2L25 20" stroke="#B88A44" stroke-width="1.8" stroke-linejoin="miter"/>
+              </svg>
+              <div>
+                <h1 class="brand-title">堪炉</h1>
+                <div class="brand-sub">KANLU PRESS</div>
+              </div>
             </div>
-            <h4 class="card-title">
-              《日课志》
-              <span class="card-title-en">RIKEZHI · 阅读计时与灵感手账</span>
-            </h4>
-            <p class="card-desc">
-              为每天看书一小时准备的旧刊纸阅读手账。支持锁屏不丢秒计时与快捷补录、防焦虑「休假免签」印章、4 格可自由改名的灵感标签，以及一键导出 1080×1440 杂志风日签与 Markdown 笔记。手机竖屏顺手记，折叠屏与 iPad 横屏自动切换杂志对开双栏。
-            </p>
-            <div class="feature-tags">
-              <span>旧刊纸五色 &amp; 松烟夜读</span>
-              <span>休假免签不断签</span>
-              <span>4 格自定义标签</span>
-              <span>一键日签 / JSON 备份</span>
+            <button type="button" class="sidebar-close-btn" onclick="closeSidebar()" aria-label="关闭侧边栏">×</button>
+          </div>
+          <p class="brand-tagline">
+            慢读、器物与清醒的常识。在信息过载的时代，替你守住一方安静的案头。
+          </p>
+        </div>
+
+        <!-- 四象限抽屉筛选 -->
+        <nav class="sidebar-section" aria-label="四象限文章筛选">
+          <div class="sidebar-label">
+            <span>INDEX · 四象限</span>
+            <span id="sidebar-total-count">06 篇</span>
+          </div>
+          <ul class="quad-nav" id="sidebar-quad-nav">
+            <li>
+              <button type="button" class="quad-btn active" data-filter="all">
+                <span><span class="quad-char">全</span><span class="quad-desc">全部文存</span></span>
+                <span class="quad-count" data-count="all">06</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="quad-btn" data-filter="局">
+                <span><span class="quad-char">局</span><span class="quad-desc">时局与历史</span></span>
+                <span class="quad-count" data-count="局">00</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="quad-btn" data-filter="人">
+                <span><span class="quad-char">人</span><span class="quad-desc">人物与世相</span></span>
+                <span class="quad-count" data-count="人">00</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="quad-btn" data-filter="物">
+                <span><span class="quad-char">物</span><span class="quad-desc">器物与经济</span></span>
+                <span class="quad-count" data-count="物">00</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="quad-btn" data-filter="境">
+                <span><span class="quad-char">境</span><span class="quad-desc">夜话与心境</span></span>
+                <span class="quad-count" data-count="境">00</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- 《日课志》直达入口 -->
+        <div class="sidebar-section">
+          <div class="rikezhi-quick-card">
+            <span class="badge-gold">TOOL · 01</span>
+            <div class="rikezhi-quick-title">《日课志》</div>
+            <p class="rikezhi-quick-meta">每日读书一小时 · 纯本地手账</p>
+            <div class="rikezhi-quick-links">
+              <a href="#section-rikezhi" onclick="closeSidebar()">本页试读 →</a>
+              <a href="https://read.kanlupress.com">独立版入口 ↗</a>
             </div>
           </div>
+        </div>
+      </div>
 
-          <div class="card-actions">
-            <div class="btn-group">
-              <a class="btn-primary" href="https://read.kanlupress.com" target="_blank" rel="noopener">
-                打开《日课志》 →
+      <!-- 底部公众号联络与二维码兜底卡 -->
+      <div class="sidebar-section" id="section-contact" style="border-bottom: none;">
+        <div class="sidebar-label">
+          <span>WECHAT · 书房联络</span>
+        </div>
+        <div class="wechat-card">
+          <div class="wechat-qr-box">
+            <!-- 二维码图片：若 ./qrcode.png 缺失，onerror 自动隐藏破图并展示优雅文字兜底卡 -->
+            <img
+              id="wechat-qr-img"
+              class="wechat-qr-img"
+              src="./qrcode.png"
+              alt="堪炉公众号二维码"
+              onerror="handleQrError(this)"
+            />
+            <div id="wechat-qr-fallback" class="wechat-qr-fallback">
+              <div class="wechat-qr-fallback-seal">堪</div>
+              <p class="wechat-qr-fallback-title">微信搜一搜：堪炉</p>
+              <p class="wechat-qr-fallback-sub">长按或点击下方按钮复制名称</p>
+            </div>
+          </div>
+          <button type="button" class="btn-copy-wechat" onclick="copyText('堪炉', '已复制公众号名「堪炉」，去微信搜一搜即可关注')">
+            一键复制公众号名
+          </button>
+          <p class="wechat-card-note">
+            不追热点，只写经得起放凉再读的字。欢迎来炉边坐坐。
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ======================================================================
+         右侧杂志主刊面
+         ====================================================================== -->
+    <main class="main-canvas">
+
+      <!-- Monocle 风格炭黑刊头 + 01 / 02 / 03 三栏编号导读条 -->
+      <section class="masthead">
+        <div class="masthead-top">
+          <h2 class="masthead-title">
+            <span>KANLU PRESS · 堪炉数字书房</span>
+            <span class="masthead-accent-bar" aria-hidden="true"></span>
+          </h2>
+          <div class="masthead-issue">NO. 01 · 2026 WINTER</div>
+        </div>
+
+        <nav class="guide-strip" aria-label="全站三大板块导读">
+          <a href="#section-rikezhi" class="guide-item">
+            <span class="guide-num">01</span>
+            <div>
+              <div class="guide-kicker">DAILY CRAFT</div>
+              <div class="guide-title">日课志 · 每日读书一小时</div>
+            </div>
+          </a>
+          <a href="#section-directory" class="guide-item">
+            <span class="guide-num">02</span>
+            <div>
+              <div class="guide-kicker">ARCHIVE</div>
+              <div class="guide-title">堪炉文存 · 四象限报刊目录</div>
+            </div>
+          </a>
+          <a href="#section-contact" class="guide-item" onclick="handleContactJump(event)">
+            <span class="guide-num">03</span>
+            <div>
+              <div class="guide-kicker">SUBSCRIBE</div>
+              <div class="guide-title">书房联络 · 公众号与订阅</div>
+            </div>
+          </a>
+        </nav>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 01 — 《日课志》杂志专题跨页
+           ==================================================================== -->
+      <section id="section-rikezhi" class="feature-spread">
+        <div class="spread-grid">
+          <!-- 左栏：编辑部导语与入口 -->
+          <div>
+            <div class="section-eyebrow">
+              <span class="badge-gold">FEATURE 01</span>
+              <span>《日课志》 · 纯本地阅读手账</span>
+            </div>
+            <h2 class="spread-headline">
+              每日读书至少一小时，随手记下写稿的火种
+            </h2>
+            <p class="spread-lead">
+              没有社交打卡，没有算法推送，也不需要注册登录。打开网页即可开始专注计时，把阅读时冒出来的只言片语安静地留在本地设备里——像一本真正属于自己的纸质案头日课簿。
+            </p>
+            <div class="spread-actions">
+              <a href="https://read.kanlupress.com" class="btn-primary">
+                <span>进入独立版《日课志》</span>
+                <span>→</span>
               </a>
-              <button type="button" class="btn-ghost" data-copy="https://read.kanlupress.com" data-msg="已复制网址，请粘贴到 Safari 或系统浏览器打开">
-                复制网址
+              <button type="button" class="btn-secondary" onclick="startQuickTimer()">
+                立即试读计时
               </button>
             </div>
-            <span class="url-code">read.kanlupress.com</span>
           </div>
-        </article>
 
-        <article class="tool-card upcoming">
-          <div>
-            <div class="card-top">
-              <span class="card-num">NO. 02</span>
-              <span class="badge badge-soon">IN PROGRESS · 打磨中</span>
+          <!-- 右栏：可交互《日课志》微件 (60:00 计时 + 炉金连续专注 + 本地灵感记事) -->
+          <div class="rikezhi-widget" id="rikezhi-widget">
+            <div class="widget-topbar">
+              <span class="widget-title">日课志 · 案头试读</span>
+              <span class="streak-badge">LOCAL · 纯本地试读</span>
             </div>
-            <h4 class="card-title">
-              案头专注钟
-              <span class="card-title-en">DESK CLOCK</span>
-            </h4>
-            <p class="card-desc">
-              给折叠屏和旧 iPad 准备的极简桌面摆件，旧杂志字型配克制计时，翻纸质书时把手机反扣在桌角。
-            </p>
-          </div>
-          <div class="upcoming-note">clock.kanlupress.com · 预留</div>
-        </article>
 
-        <article class="tool-card upcoming">
-          <div>
-            <div class="card-top">
-              <span class="card-num">NO. 03</span>
-              <span class="badge badge-soon">PLANNED · 规划中</span>
+            <div class="timer-block">
+              <div id="timer-status" class="timer-status">READY · 每日一小时专注</div>
+              <div id="timer-display" class="timer-display">60:00</div>
+              <div class="timer-controls">
+                <button type="button" id="btn-timer-toggle" class="btn-timer" onclick="toggleTimer()">开始计时</button>
+                <button type="button" class="btn-timer" onclick="resetTimer()">重置</button>
+              </div>
             </div>
-            <h4 class="card-title">
-              纸页摘录卡
-              <span class="card-title-en">EXCERPT CARD</span>
-            </h4>
-            <p class="card-desc">
-              把读到心里去的几句话，直接排成干净耐看的旧刊纸卡片长图，留作书摘或发给朋友。
-            </p>
+
+            <div class="notes-block">
+              <div class="notes-label">
+                <span>读书灵感随手记</span>
+                <span style="font-family: var(--font-mono); font-size: 10px; color: var(--ink-faint);">LOCAL STORAGE</span>
+              </div>
+              <form class="notes-form" onsubmit="addNote(event)">
+                <input
+                  id="note-input"
+                  class="notes-input"
+                  type="text"
+                  maxlength="140"
+                  placeholder="记下一句触动你的话或写稿念头..."
+                  autocomplete="off"
+                />
+                <button type="submit" class="btn-note-add">记下</button>
+              </form>
+              <div id="notes-list" class="notes-list"></div>
+            </div>
           </div>
-          <div class="upcoming-note">card.kanlupress.com · 预留</div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="writing">
-      <div class="section-head">
-        <h3 class="section-title">文字与四个抽屉</h3>
-        <span class="section-en">THE CRUCIBLE · COLUMNS</span>
-      </div>
-
-      <div class="quad-grid">
-        <div class="quad-item quad-ju">
-          <div class="quad-name"><span class="quad-char">局</span>帝国旧账</div>
-          <p class="quad-desc">从账本、白银与制度的针脚里，看大时代的真实来龙去脉。</p>
         </div>
-        <div class="quad-item quad-ren">
-          <div class="quad-name"><span class="quad-char">人</span>观澜知止</div>
-          <p class="quad-desc">不站高处评判，回到灶台、饭碗与具体处境里看古人浮沉。</p>
-        </div>
-        <div class="quad-item quad-wu">
-          <div class="quad-name"><span class="quad-char">物</span>堪炉词典</div>
-          <p class="quad-desc">旧物、器用与书页缝隙里被遗忘的生活细节。</p>
-        </div>
-        <div class="quad-item quad-jing">
-          <div class="quad-name"><span class="quad-char">境</span>堪炉夜话</div>
-          <p class="quad-desc">灯下随感、读书闲笔，以及几句实在大白话。</p>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="section" id="contact" style="border-bottom: none; padding-bottom: 12px;">
-      <div class="section-head">
-        <h3 class="section-title">主阵地与联络</h3>
-        <span class="section-en">DISPATCH &amp; FEEDBACK</span>
-      </div>
-
-      <div class="contact-box">
-        <div>
-          <h4 class="contact-title">微信公众号「堪炉」</h4>
-          <p class="contact-text">
-            所有长文与灯下随笔都在公众号发布。不追热点，一周一两篇，图个清静耐读。如果你在使用《日课志》时有顺手的改进想法，也可以直接在公众号后台发消息告诉我。
-          </p>
-          <div class="contact-hint">
-            微信搜一搜「堪炉」，关注后后台回复 <strong>日课志</strong>，可随时获取添加到主屏幕指引与版本更新提醒。
+      <!-- ====================================================================
+           SECTION 02 — 堪炉文存 (报刊式目录)
+           ==================================================================== -->
+      <section id="section-directory" class="directory-section">
+        <div class="directory-header">
+          <div>
+            <div class="section-eyebrow" style="margin-bottom: 4px;">
+              <span>SECTION 02 · EDITORIAL INDEX</span>
+            </div>
+            <h2 class="directory-title">堪炉文存 · 四象限报刊目录</h2>
           </div>
-          <div class="btn-group">
-            <button type="button" class="btn-primary" data-copy="堪炉" data-msg="已复制公众号名「堪炉」，可去微信搜一搜关注">
-              复制公众号名「堪炉」
+          <div class="directory-status">
+            <span id="filter-status-text">当前显示：全部 (06 篇)</span>
+            <button type="button" id="btn-reset-filter" class="btn-reset-filter" style="display: none;" onclick="setFilter('all')">
+              显示全部
             </button>
           </div>
         </div>
 
-        <div class="qr-panel" id="qr-panel">
-          <img src="qrcode.png" alt="微信公众号 堪炉 二维码" onerror="document.getElementById('qr-panel').classList.add('is-fallback')" />
-          <div class="qr-caption qr-img-caption">微信扫码 · 关注公众号「堪炉」</div>
+        <!-- 报刊多栏网格 -->
+        <div id="article-grid" class="article-grid"></div>
+      </section>
 
-          <div class="qr-fallback" aria-label="微信搜一搜 堪炉">
-            <div class="seal-box">堪炉</div>
-            <div class="qr-fallback-name">微信搜一搜 · 堪炉</div>
-            <div class="qr-fallback-sub">KANLU · THE CRUCIBLE</div>
-          </div>
+      <!-- ====================================================================
+           SECTION 03 — 页脚与版权牌记 (Colophon)
+           ==================================================================== -->
+      <footer class="colophon">
+        <div>
+          <div class="colophon-brand">KANLU PRESS · 堪炉数字书房</div>
+          <div class="colophon-sub">雾霭冰蓝刊面 · 守住安静，持续写作。</div>
         </div>
-      </div>
-    </section>
+        <div class="colophon-links">
+          <button type="button" onclick="copyText('堪炉', '已复制公众号名「堪炉」')">复制公众号「堪炉」</button>
+          <span>·</span>
+          <a href="#top">返回顶部 ↑</a>
+          <span>·</span>
+          <span>© 2026 KANLU PRESS</span>
+        </div>
+      </footer>
 
-    <footer class="footer">
-      <div class="footer-brand">KANLU PRESS · 堪炉数字书房</div>
-      <div class="footer-meta">
-        <span>纯静态页面</span>
-        <span>零追踪 · 零 Cookie</span>
-        <span>© 2026</span>
-      </div>
-    </footer>
+    </main>
   </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- ========================================================================
+       4. 杂志阅读弹窗 (Magazine Reading Modal)
+       ======================================================================== -->
+  <div id="article-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div class="article-tags">
+          <span id="modal-quad" class="quad-badge">局</span>
+          <span id="modal-column" class="column-label">晚清史随笔</span>
+          <span id="modal-date" class="article-date">2026-12-18</span>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeModal()" aria-label="关闭阅读弹窗">×</button>
+      </div>
 
+      <div class="modal-body">
+        <h3 id="modal-title" class="modal-title"></h3>
+        <p id="modal-deck" class="modal-deck"></p>
+        <div id="modal-paragraphs" class="modal-paragraphs"></div>
+      </div>
+
+      <div class="modal-footer">
+        <span style="font-family: var(--font-mono); font-size: 11px; color: var(--ink-faint);">
+          完整排版收录于公众号「堪炉」
+        </span>
+        <button type="button" id="btn-copy-article" class="btn-primary" style="padding: 8px 14px; font-size: 12px;">
+          复制本文标题与摘要
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       5. SCRIPTS — 文章数据、微信检测、筛选、计时与本地笔记
+       ======================================================================== -->
   <script>
-    (function () {
-      var root = document.documentElement;
-      var toggleBtn = document.getElementById('theme-toggle');
-      var themeLabel = document.getElementById('theme-label');
-      var themeMeta = document.getElementById('theme-color-meta');
-      var saved = null;
-      try { saved = localStorage.getItem('kanlu_home_theme'); } catch (e) {}
+    /* ========================================================================
+       【如何添加新文章】
+       只需复制下面 ARTICLES 数组中的任意一个 { ... } 对象块，粘贴到数组最前面，
+       修改 id、quadrant（只能填 "局" / "人" / "物" / "境"）、column、date、
+       title、excerpt 和 paragraphs（正文段落数组）即可。保存后刷新页面立即生效。
+       ======================================================================== */
+    const ARTICLES =       [
+            {
+                  "id": 1,
+                  "quadrant": "局",
+                  "column": "史海词典 · 特别篇",
+                  "date": "2026-12-30",
+                  "title": "根本没有“欧洲人”：血统、语言、宗教三步拆透全欧洲40多国",
+                  "excerpt": "日耳曼赢了战场，罗马赢了后代，宗教画下了生死线。逾万字典藏长文，用三层滤镜把全欧洲40多个国家一次性理个通透。",
+                  "paragraphs": [
+                        "日耳曼赢了战场，罗马赢了后代，宗教画下了生死线",
+                        "写在前面：本篇逾万字典藏长文，配齐 3 张全景演化图、9 张支线彩蛋卡片与全欧洲 40 余国总账表，把血统底盘、语言同化与宗教红线三层彻底叠在一起。如果你现在没时间，可以先点个收藏，倒杯热茶慢慢看——看完这一篇，以后再刷国际新闻，一眼就能看穿欧洲各国的底牌。",
+                        "先说一句得罪人的话：根本没有“欧洲人”这个东西。",
+                        "看欧洲史，十个人里有九个都会在半路上犯一次“精神分裂”。",
+                        "翻开书一看：查理曼大帝是日耳曼人；建起法国的法兰克人是日耳曼人；后来演变出神圣罗马帝国和德国的还是日耳曼人；连北欧出海抢劫的维京海盗、渡海占了英国的撒克逊人，追到老祖宗那儿，居然全都是日耳曼人。",
+                        "你越看越纳闷：合着全欧洲都是日耳曼人搞的“大型认亲现场”？那今天国际新闻里天天挂在嘴边的拉丁人、日耳曼人、盎萨人、斯拉夫人，到底是怎么分出来的？",
+                        "就算好不容易把西欧捋顺了，往东一看又懵了：波兰人和俄罗斯人往上数都是斯拉夫人、语言同源，怎么成了千年世仇？前南斯拉夫那几个国家长着一样的脸、说着同一种话，九十年代怎么打得你死我活？匈牙利在地图上明明卧在欧洲肚子中间，怎么在欧盟里永远当“显眼包”，而千里之外的芬兰和爱沙尼亚，居然跟它是远房亲戚？",
+                        "市面上绝大多数欧洲通史，要么只管西欧不管东欧，要么为了避嫌干脆只谈语言不谈早期族群底盘，读者看完还是云里雾里。",
+                        "今天这篇特别篇，咱们不端学术架子，直接用三层滤镜把全欧洲 40 多个国家一次性理个通透：第一层看早期族群底盘（出厂硬件）；第二层看语言文化同化（重装系统）；第三层看宗教断层（决定今天时政站队的生死红线）。",
+                        "📍 阅读导航：这篇典藏长文逾万字，你不用一次读完，按需跳读即可——",
+                        "· 零 壹 · 出厂硬件：欧洲人的老祖宗到底是谁",
+                        "· 零 贰 · 千年洗牌：日耳曼人怎么把欧洲重装了一遍",
+                        "· 零 叁 · 宗教剪刀：三把大剪刀，怎么剪出今天的地图",
+                        "· 零 肆 · 一张总账：全欧洲 40 余国一键落位对照表",
+                        "· 零 伍 · 时政实战：五把钥匙，直接看懂今天的国际新闻",
+                        "（文中 9 张灰色小卡片为支线彩蛋与私藏书单，覆盖基督教立国、十字军、黑死病、文艺复兴、拿破仑到欧盟等重大节点——赶时间可直接滑过主线，有兴致随时停下细品。）",
+                        "别去背欧洲史上那几十个拗口的碎部落名字，没用，纯属给自己添堵。",
+                        "追到公元前 1000 年到公元 4 世纪西罗马帝国倒下前，整个欧洲大陆 90% 以上的人口，都挂在【原始印欧人】这棵大树下——简单说，就是几千年前从黑海北边大草原出发、一路往西往南扩散的超级老祖宗，连印度和波斯都是远房亲戚。",
+                        "说明一下：这群人没有留下文字，也没有留下名字。“原始印欧人”这个说法，是语言学家对比几百种语言、发现它们有共同祖先之后反推出来的，后来又得到遗传学研究的支持。两条独立的证据链指向同一个结论——这不是传说，是能被验证的推断。",
+                        "这批人从草原南下，散到欧洲各地，慢慢分化出了五根印欧主干。注意一下分工：这几支都是印欧族群，只不过希腊人和拉丁人最早建起了城邦和帝国文明；凯尔特、日耳曼、斯拉夫，则是后来改写地图的三股力量。",
+                        "1. 希腊根：在巴尔干半岛南部起家，建起了欧洲最早的城邦文明，后来成了东罗马帝国（拜占庭）的文化底座。",
+                        "2. 拉丁根（古罗马）：在亚平宁半岛（今天意大利那只大靴子）起家，建了罗马，先征服了希腊，又把高卢（今天法国）、伊比利亚（今天西班牙）的土著统治了四五百年——修路、立法、收税、说拉丁语，硬生生给他们装了五百年“罗马正版系统”，把他们全变成了罗马化老百姓（你可以直接理解为欧洲的“中原老百姓”，有钱、有文化，但日子过舒服了，打仗越来越费劲）。公元 395 年，罗马帝国正式分家，拆成西罗马和东罗马。",
+                        "3. 西欧土著根（凯尔特人）：原本遍布西欧，堪称欧洲最早的“本地原住民”。结果在大陆上被古罗马超级名将凯撒一路平推征服，顺手被罗马帝国“格式化”了五百年（成了高卢人）；在海岛上又被罗马军团和后来的日耳曼人两头挤压，最后退守到了不列颠群岛边缘——这就是今天的爱尔兰人、苏格兰人、威尔士人（以及法国西北角的布列塔尼人）。",
+                        "4. 中北欧蛮族根（日耳曼人）：老家在北欧南部和德国北部的苦寒森林里。相当于长城之外的游牧与渔猎大族——穷、没文化，但极其能打。他们后来分成了东、西、北三支，掀起了欧洲史上最混乱的大洗牌。",
+                        "5. 东欧平原根（斯拉夫人 & 波罗的海人）：在更往东一望无际的东欧大平原上，住着人口基数极其庞大的斯拉夫人，早期存在感不强，就在平原和森林里老老实实种地、生娃；而紧挨着波罗的海东岸森林里的，则是斯拉夫人的远房近亲——波罗的海人，他们保留了全欧洲最古老的印欧语言，既不是斯拉夫人，也不是日耳曼人，长成了今天的立陶宛人和拉脱维亚人。",
+                        "除了这五根印欧主干，欧洲地图上还有一根压根不在印欧这棵树上的【非印欧 · 乌拉尔系】旁支——他们是从亚洲草原和乌拉尔北方森林先后迁进欧洲的“外星人”：",
+                        "· 北边一支早就扎根在波罗的海寒林里，长成了今天的芬兰人和爱沙尼亚人（顺带一提，新闻里常打包叫“波罗的海三国”，其实立陶宛、拉脱维亚是印欧语系的波罗的海人，唯独最北边的爱沙尼亚，是跟芬兰一伙的乌拉尔“外星亲戚”！）；",
+                        "· 南边一支叫马扎尔人，公元 895 年骑着马从草原一路杀进中欧盆地，长成了今天的匈牙利人。",
+                        "（记住这根“外星旁支”，后面看懂今天的欧盟和北约新闻，它恰恰是最点睛的胜负手。）",
+                        {
+                              "type": "embed",
+                              "id": "kanluEuropeMapLineage",
+                              "src": "./embeds/europe-map-embed.html?mode=lineage",
+                              "title": "全欧洲血统底盘交互地图",
+                              "height": 680
+                        },
+                        "📌 支线彩蛋 1 · 基督教怎么反客为主，成了罗马国教？",
+                        "后面三章全是宗教大戏，这里先补上最关键的一块拼图：基督教原本只是罗马帝国边陲（中东犹太行省）的一个底层小教派，早年还被罗马皇帝当成非法组织严厉镇压。可它靠着极强的草根组织力一路逆袭——公元 313 年，君士坦丁大帝颁布《米兰敕令》宣布它合法；公元 380 年，狄奥多西一世干脆把它定为罗马帝国唯一国教。",
+                        "这步棋的深远后果，在公元 476 年西罗马灭亡后瞬间显灵：帝国的军队和皇帝没了，但遍布西欧的教会系统和罗马教皇却完好无损地活了下来。所以后来日耳曼蛮族打下江山，想让自己坐得名正言顺，都得乖乖跑去给罗马教皇行礼、求教皇给自己加冕。",
+                        "（荐书：想轻松摸清古希腊、古罗马、基督教与蛮族如何拼出西欧底盘，约翰·赫斯特《极简欧洲史》最省力；想看罗马是怎么被蛮族一步步拆掉的，推荐彼得·希瑟《罗马帝国的陨落》。）",
+                        "这一节其实只讲一件事：日耳曼人打赢了罗马，但自己也分家了。分家分出的这几块，就是今天法国、德国、英国、北欧的雏形。赶时间的话，只看每段加粗的第一句就行。",
+                        "公元 4 到 11 世纪，欧洲爆发了长达数百年的“蛮族大迁徙”。说白了，就是日耳曼“大型拆迁队”军事大爆发。",
+                        "东、西、北三路日耳曼人倾巢而出，推倒了西罗马，几乎拿刀通吃了大半个欧洲。可历史最迷人的铁律就在这儿：刀子能打下江山，但少数征服者，管不住多数老百姓的嘴。",
+                        "拿中国史做个类比，你一秒就能彻底通透——日耳曼人南下灭西罗马，就像魏晋南北朝的鲜卑人入主中原，或者后来满族八旗入关。北魏孝文帝拓跋宏，血统上是纯正的鲜卑人，可进了洛阳后面对人数占绝对优势、文化又高出一截的中原汉人，干脆改穿汉服、改说汉语，彻底被“文化夺舍”进了汉文化圈；而没南下、留在草原老家的同族，依然过着游牧日子。",
+                        "欧洲一模一样。咱们把日耳曼三路人马的去向和时间线逐一拆开，最绕的死结瞬间就解开了：",
+                        "1. 东日耳曼（哥特、汪达尔）：先南下再西迁，彻底融进罗马海洋",
+                        "一句话：人太少，被罗马化老百姓淹没了。",
+                        "东哥特、西哥特、汪达尔人本来是往黑海方向迁徙，结果迎头撞上从亚洲草原杀过来的游牧狠人“匈人”，被一路往西赶着跑。最后东哥特（以及 6 世纪南下的西日耳曼支系伦巴第人）先后进了意大利，汪达尔渡海打进了北非，而西哥特则一路杀进了伊比利亚半岛（今天的西班牙和葡萄牙）。",
+                        "这批老板人数太少，扎进罗马化老百姓的海洋里，几代之后全丢了日耳曼语，皈依基督教、学拉丁文、接管罗马法律，最后彻底被同化，演变成了今天的西班牙、葡萄牙、意大利——也就是拉丁/罗曼语圈（注：“罗曼”不是浪漫的意思，是“罗马 Rome”的亲戚，指老百姓嘴里演化出来的拉丁土话）。",
+                        "📌 支线彩蛋 2 · 西班牙的隐藏底牌：七百年宗教死磕与史前活化石巴斯克人",
+                        "顺手把西班牙的底盘一次说透：罗马人来之前，半岛上住着伊比利亚人、凯尔特-伊比利亚人，以及比利牛斯山区里一群比原始印欧人还早的巴斯克人——他们的语言跟地球上任何已知语系都扯不上关系，罗马军团没同化掉他们，西哥特人没啃动他们，堪称全欧洲最顽固的史前活化石。",
+                        "西哥特人被罗马化之后，公元 711 年北非穆斯林（摩尔人）渡海占领了西班牙近八百年，北部残存的基督教小国硬是打了整整七百多年的“收复失地运动”，直到 1492 年才把穆斯林彻底赶走。正是这场七百年的死磕，把西班牙锻造成了全欧洲最狂热的天主教卫道士，直接埋下了后来它倾家荡产跳进“三十年战争”的伏笔。",
+                        "2. 西日耳曼：三支分流，劈出法国、德国，顺手在英国“捡了大漏”",
+                        "一句话：法兰克人打下了西欧，三个孙子分家劈出法德意；北海日耳曼渡海捡漏，占了英格兰。",
+                        "西日耳曼是整部欧洲史的重头戏，按老家位置可以拆成三支：",
+                        "· 留守中欧老家的德意志诸部（巴伐利亚、施瓦本等）：罗马人当年嫌这儿太冷太穷没占过，他们一直守着纯正的日耳曼老家。",
+                        "· 莱茵河边上的狠人（法兰克人）：战斗力最强，一路向西打下高卢，后来出了个大 BOSS——查理曼大帝。公元 800 年，查理曼统一了西欧和中欧，跑去让罗马教皇给自己戴上“罗马人皇帝”的皇冠（翻译成人话：鲜卑大汗进了长安，非要披上汉朝龙袍），硬生生拼出了一个缝合东西的法兰克大帝国。",
+                        "· 海边随时准备出海的北海日耳曼（盎格鲁、撒克逊、朱特人）：这支人马的故事最戏剧化——他们是在不列颠岛上捡了罗马撤军的大漏。",
+                        "公元 1 世纪，罗马军团渡海征服了不列颠岛南部（今天的英格兰），但面对北边极其剽悍的凯尔特部落，罗马人实在啃不动，干脆修了一道英国版长城（“哈德良长城”）把苏格兰挡在外面。到了公元 410 年前后，西罗马帝国自身难保，把驻守英国的罗马军团连夜撤回大陆救火。",
+                        "英格兰瞬间成了无主之地！隔海相望的北海日耳曼人（盎格鲁-撒克逊人）一看机会来了，立刻划船登岛捡漏，把原本住在岛上的土著凯尔特人一路往西、往北逼，硬生生挤进了苏格兰高地、威尔士和隔海的爱尔兰。",
+                        "所以你看，英国从根子上就从来不是铁桶一块：英格兰是日耳曼底子，而苏格兰、威尔士、爱尔兰全是凯尔特老土著。两拨人顶着民族和后来的宗教仇恨死磕了一千多年，英国内战打了一茬又一茬，直到今天苏格兰还在时不时喊独立公投，病根全在这儿。",
+                        "再把镜头拉回大陆。公元 843 年，查理曼的三个孙子为了分家产，签了一纸著名的《凡尔登条约》，直接把爷爷辛辛苦苦攒下的大帝国撕成了三块，定下了现代西欧和中欧的格局：",
+                        "· 西法兰克（今天法国）：法兰克贵族扎进了被罗马“格式化”了五百年的高卢土著海洋，反被土著“文化夺舍”，丢了德语、改说法语（拉丁方言），成了拉丁文化圈的老大。",
+                        "· 东法兰克（今天德国、奥地利）：主体是没被罗马占领过的德意志老家，完完整整保住了日耳曼语底色，后来演变成了散装一千年的神圣罗马帝国。",
+                        "· 中法兰克（法德夹心带）：既不纯拉丁、也不纯日耳曼，很快碎成了一地缓冲带和千年火药桶——荷兰、比利时、卢森堡、洛林、瑞士、北意大利。",
+                        "📌 支线彩蛋 3 · 瑞士：中法兰克碎渣里长出的“中立奇迹”",
+                        "中法兰克碎掉之后，唯独阿尔卑斯山里的瑞士活成了异类：一个弹丸小国，同时说德语、法语、意大利语，内部又同时存在天主教和新教，按欧洲规律早该打得四分五裂。可瑞士人硬是靠两招活出了顶级身位——中世纪穷的时候，靠出口全欧洲最能打、最守信用的雇佣兵（今天梵蒂冈教皇的贴身卫队依然只招瑞士人）攒下口碑；近代靠永久中立国地位替交战各方存钱，成了全欧洲谁也不敢动的保险柜。",
+                        "3. 北日耳曼（维京人）：谁才是最“纯正”的日耳曼？以及折腾英国的两回合“套娃”",
+                        "一句话：北欧留守派成了最纯的日耳曼活化石；出海派走出了俄罗斯、诺曼底，还反手收编了英国。",
+                        "留在北欧苦寒老家的北日耳曼人，在查理曼死后、法兰克三分、西欧陷入内耗的 9—11 世纪，驾着龙头战船杀了出来，这就是大名鼎鼎的维京人。",
+                        "这里顺手解答一个很多人好奇的问题：维京海盗四处抢劫，难道全留在西欧被同化了吗？如今的北欧诸国还是日耳曼底子吗？",
+                        "答案非常干脆：出海打劫在当年其实是维京人的“季节性副业”——夏天划船去西欧抢一票，秋天带着银子和奴隶划回家种地过冬，真正留在海外建国被同化的只是少数派。绝大多数北日耳曼人一直留守在北欧老家。",
+                        "因为地处极北、孤悬半岛，罗马人没打进来，斯拉夫人也没挤进去，今天的北欧四国（丹麦、挪威、瑞典、冰岛）恰恰是全欧洲血统和语言最“纯正”的日耳曼老底子——甚至比德国、奥地利还纯！（德国和奥地利地处欧洲十字路口，西边混了大量凯尔特和罗马，东边混了斯拉夫和匈牙利；而冰岛人直到今天，甚至能直接读懂一千年前的古诺尔斯语文献，堪称日耳曼活化石。）",
+                        "至于那少数没回家的维京创业者，按老家分成了三条路线：",
+                        "· 挪威人（向西：海外拓荒派）：一路向西殖民，占了冰岛、格陵兰，甚至比哥伦布早五百年摸到了北美。",
+                        "· 瑞典人（向东：武装贸易派）：划着小船顺着东欧内河一路南下，亦盗亦商、给东罗马皇帝当雇佣兵。这批被称为“罗斯人”的维京贵族，在东欧平原建起了基辅罗斯，然后和南下罗马的亲戚一样，一头扎进海量东斯拉夫人的海洋里被彻底同化——长成了今天的俄罗斯、乌克兰、白俄罗斯。",
+                        "· 丹麦人（向南/向西：勒索与夺权派）：专挑富得流油的英格兰和西法兰克下手，打劫、勒索保护费。",
+                        "而这帮丹麦/挪威海盗，直接把英格兰拖进了全欧洲最荒诞的一出“日耳曼亲戚套娃大戏”，一共打了两回合：",
+                        "· 第一回合（9—11 世纪初）：留在北欧的纯血北日耳曼（丹麦维京人）渡海把先一步上岛捡漏的西日耳曼（盎格鲁-撒克逊人）按在地上摩擦，不仅占了半个英格兰（史称“丹麦法区”），公元 1016 年丹麦维京王克努特甚至直接当上了英格兰国王。",
+                        "· 第二回合（1066 年）：另一边，西法兰克国王当年实在打不过维京人，公元 911 年干脆把北部沿海一块地封给了丹麦/挪威混合海盗头子罗洛，让他当“保安队长”，这块地就叫诺曼底。这帮维京海盗在法国住下后，很快学会了说法语、信天主教，摇身一变成了诺曼人。",
+                        "到了公元 1066 年，盎萨人好不容易刚从丹麦人手里把英国王位抢回来，结果短短三周内，爆发了史上最离谱的“日耳曼亲戚三方大乱斗”——北边杀来纯血维京（挪威国王），南边杀来“法语化维京”（诺曼底公爵威廉）。盎萨国王哈罗德刚在北边（斯坦福桥战役）拼死干掉纯血维京，连口水都来不及喝，急行军南下，就在黑斯廷斯战役里被法语化维京一箭射穿眼睛，彻底丢了江山！",
+                        "（合着英国人是先被纯血北日耳曼打劫，又被学会说法语的北日耳曼反手收编，三拨人追到祖宗那儿全是亲戚，纯纯的“窝里横”天花板。）",
+                        "于是，人类史上最奇葩的语言混血诞生了：底层盎萨老百姓说日耳曼语，上层诺曼贵族说法语。",
+                        "你今天背英语单词就能看见这层阶级烙印——活在泥地里、归底层农民养的动物，全叫日耳曼词（牛 cow、猪 pig、羊 sheep）；可一旦宰了端上贵族老爷的餐桌，瞬间全改叫法语词（牛肉 beef、猪肉 pork、羊肉 mutton）。两拨人捏在一起混了几百年，硬生生杂交出了今天的英语，因为孤悬海外又二次混血，干脆单开一桌，成了今天的盎萨圈。",
+                        "📌 支线彩蛋 4 · 英法百年战争与圣女贞德：两个说法语的日耳曼亲戚争家产",
+                        "后来打得天昏地暗的英法百年战争（1337—1453），压根不是两个陌生民族打架，而是两个说法语的日耳曼亲戚为了抢家产打的“豪门内战”——1066 年之后，英国国王自己本身就是法国诺曼底公爵，在法国攥着大片地盘，伦敦国王按规矩还得给巴黎国王行礼。两边越看越不顺眼，干脆抄家伙干了一百多年，中间还打出了家喻户晓的法国少女英雄圣女贞德。",
+                        "直到英国彻底打输、丢光了法国大陆领地，英国贵族才死心塌地放弃法语，开始认英语、认自己是“英国人”，英法两个现代民族国家也由此真正定型。",
+                        "（荐书：对 1066 年那场三方日耳曼亲戚大乱斗和英国王室混血史有兴趣的，马克·莫里斯《诺曼征服》写得像《权力的游戏》一样过瘾。）",
+                        "这一节的核心：血统和语言只能解释一半，另一半全是宗教剪出来的。真正给现代欧洲画出时政生死站队红线的，是历史上落下的三把宗教大剪刀。",
+                        "第一刀：966—1054 年，东西教会大分裂（天主教 vs 东正教）",
+                        "一句话：斯拉夫人被这一刀劈成两半，一半向西，一半向东。",
+                        "其实早在公元 10 世纪，东欧庞大的斯拉夫人就已经开始分头站队受洗了：靠西边的波兰在公元 966 年领了罗马天主教的证；靠东边的基辅罗斯在公元 988 年领了拜占庭东正教的证。",
+                        "关于基辅罗斯当年怎么选宗教，俄国编年史里有个极其传神的段子：弗拉基米尔大公当年挑宗教像逛菜市场，派使节满世界考察——嫌伊斯兰教不能喝酒（名言：“罗斯人的快乐就是喝酒，不喝酒活不下去”），嫌罗马天主教教堂太寒酸，最后使节走进君士坦丁堡的圣索菲亚大教堂，被满堂金碧辉煌和庄严圣歌闪瞎了眼，回来汇报“不知道自己是在天上还是在人间”。大公一拍大腿：就它了！俄罗斯一脚踏进东正教大门，直接改写了后面一千年的俄欧格局。",
+                        "到了 1054 年，罗马教皇和君士坦丁堡牧首彻底撕破脸、互相开除教籍。这一刀，把原本的“左右路线分歧”彻底焊死成了“互认异端”的文明铁幕：",
+                        "· 西边（天主教，用拉丁字母）：西斯拉夫（波兰、捷克、斯洛伐克），外加波罗的海人里的立陶宛（后来还跟波兰联姻组成了称霸东欧两百年的波兰-立陶宛联邦），骨子里认西方不认莫斯科；",
+                        "· 东边（东正教，用西里尔字母——就是俄语那种长得像把英文字母反着写、带点方块味的字，比如 Д、Ж）：东斯拉夫（俄、白俄、乌东）＋南斯拉夫东支（塞、保、黑山、北马）＋希腊。",
+                        "📌 支线彩蛋 5 · 十字军东征（1096—1291）：欧洲人第一次“集体出门”",
+                        "1054 年东西教会分裂之后没过几十年，罗马教皇登高一呼，发动了持续近两百年的十字军东征。这场仗打的是中东，改变的却是欧洲——它是西欧这帮关在庄园里的土包子，第一次集体出门看世界。打仗的副产品极其惊人：西欧人见识了东方的丝绸、香料、蔗糖和阿拉伯人保存的古希腊典籍，直接盘活了地中海贸易、催生了近代银行汇票雏形。",
+                        "更讽刺的是，1204 年第四次东征时，这帮西欧骑士缺了军费，竟然调转枪口洗劫了同为基督教的东罗马首都君士坦丁堡——这一刀“背刺”，把 1054 年的教义分歧彻底焊成了血海深仇，也让后来从中东败退回欧洲的骑士团，把矛头转向了波罗的海的异教徒（见下条彩蛋）。",
+                        "（荐书：想看清欧洲人这趟“集体出门”如何重塑世界，推荐托马斯·阿斯布里奇《十字军东征》。）",
+                        "📌 支线彩蛋 6 · 东欧两块奇葩拼图：最后一个异教国（立陶宛）与拉丁语孤岛（罗马尼亚）",
+                        "① 立陶宛：当西斯拉夫那帮兄弟公元 9—10 世纪就排队进天主教大门时，立陶宛人还在圣林里拜雷神佩尔库纳斯，一拜就是一千年。直到 1387 年，大公雅盖沃为了娶波兰女王雅德维加，才拿全国人的洗礼当彩礼，把天主教强行灌了下去——比西斯拉夫晚了整整四五百年。联姻前他其实也跟莫斯科谈过改信东正教，最后选了波兰，亲手把自己钉死在了 1054 铁幕西边；改宗后，条顿骑士团也彻底失去了“讨伐异教徒”的合法旗号。",
+                        "② 罗马尼亚与摩尔多瓦：当年罗马军团在东欧留下的老兵和移民后代（达契亚行省），神奇地保住了拉丁语，但因为紧挨拜占庭，宗教上却信了东正教——说拉丁语、信东正教，全欧洲就这一家孤岛。",
+                        "（荐书：条顿骑士团原是中东十字军东征的尾巴，败退回欧洲后转战波罗的海“传教占地”，成了日后普鲁士的源头；对这段历史感兴趣的，推荐威廉·厄本《条顿骑士团：一部军事史》。）",
+                        "第二刀：1517 年宗教改革 → 1648 年三十年战争（新教 vs 天主教）",
+                        "一句话：西欧被横劈一刀，劈出了“北边攒钱、南边花钱”的性格差。",
+                        "📌 支线彩蛋 7 · 黑死病（1347—1353）：一场瘟疫怎么撬松了教会的铁板？",
+                        "很多人纳闷：罗马教廷统治了西欧一千年，为什么偏偏到 1517 年突然一碰就碎？中间其实隔着一场改写命运的大劫——14 世纪中叶席卷全欧的黑死病。短短几年，它带走了欧洲约三分之一的人口，既逼高了底层工价、瓦解了中世纪农奴制，更让老百姓亲眼看见“教皇和神父也一样会病死、祈祷根本救不了命”。天主教会的神圣光环从此裂开大口子，这才有了后来马丁·路德一点就着的宗教改革。",
+                        "这一刀，正好无缝衔接咱们番外篇讲的神圣罗马帝国。",
+                        "1517 年，德意志修士马丁·路德在教堂门口贴出《九十五条论纲》，痛骂罗马教廷卖赎罪券割韭菜，引爆了宗教改革。紧接着，英国国王亨利八世因为想离婚、罗马教皇死活不批，一怒之下直接“退群单干”，自己建了英国圣公会。",
+                        "原本铁板一块的西欧天主教世界，被从中间横劈一刀，随后在神圣罗马帝国境内打响了惨烈无比的三十年战争（1618—1648）。",
+                        "很多人纳闷：打仗的主战场在今天德国，西班牙远在欧洲最西边，干嘛非要往这个无底洞里砸银子？原因就两条：第一，当时戴着神罗皇冠的奥地利皇帝和西班牙国王全姓哈布斯堡，是打断骨头连着筋的亲堂兄弟；第二，西班牙当时正急着镇压荷兰独立，从意大利运兵运银子去荷兰的唯一陆路补给线（“西班牙之路”），必须穿过神罗地盘。再加上西班牙刚打完七百年宗教收复战、骨子里狂热护教，硬着头皮跳进泥潭当了三十年“冤大头金主”，把从南美波托西银山挖来的真金白银全烧光在了德意志炮火里。",
+                        "这场惨烈大混战，硬生生把西欧和中北欧劈成了南北两块性格截然不同的大陆：",
+                        "· 北部新教圈：英国（圣公会）、荷兰、北欧四国、北德（普鲁士）、芬兰，以及受德意志和瑞典影响极深的拉脱维亚（波罗的海人）与爱沙尼亚（乌拉尔系）。新教讲究清教徒式的勤俭、守契约、拼事业，后来成了欧洲的“工业发动机与钱袋子”。",
+                        "· 南部/中部天主教圈：法国、意大利、西班牙、葡萄牙、爱尔兰、波兰、立陶宛、奥地利、南德（巴伐利亚）、匈牙利、克罗地亚、斯洛文尼亚。底蕴深厚、讲究生活与高福利，财政纪律相对松散。",
+                        "第三刀：1389 年科索沃 → 奥斯曼五百年西征（巴尔干楔入伊斯兰教）",
+                        "一句话：这一刀最狠，它让同一个民族里，出现了信不同神的三拨人。",
+                        "很多人以为奥斯曼帝国是 1453 年灭了东罗马才进巴尔干的，其实早在 1389 年，奥斯曼大军就已经在科索沃战役里打垮了塞尔维亚主力，1453 年只是拔掉了被团团围住的君士坦丁堡这最后一颗钉子。",
+                        "奥斯曼随后统治了巴尔干半岛近五百年，他们管地方的方式很特别，叫“米勒特制度”：不按地域管，按宗教管。信伊斯兰的是一套规矩，信东正教的是一套，信天主教的又是一套，各管各的。这个制度有个极其深远的后果——在奥斯曼统治下，改信伊斯兰教能少交税、能当官。",
+                        "于是巴尔干有些地方慢慢变了色：这把刀在欧洲东南角硬生生楔进了伊斯兰教，直接在欧洲腹地留下了一块伊斯兰飞地——波黑（穆族）、阿尔巴尼亚、科索沃。这也是为什么后来南斯拉夫解体时打得那么惨烈：它不只是民族问题，而是宗教断层死死叠在了民族问题上。",
+                        "📌 支线彩蛋 8 · 1453 的意外副产品：文艺复兴与大航海",
+                        "1453 年君士坦丁堡陷落，不只是巴尔干换了主人，还顺手按下了欧洲近代史的两个开关：第一，大批东罗马学者抱着古希腊罗马典籍逃往意大利，直接给文艺复兴添了一把猛火；第二，奥斯曼帝国像一堵铁墙卡死了陆上丝绸之路，把西欧人逼得只能往大西洋里扎，这才撞出了大航海时代和美洲白银。",
+                        "（荐书：想身临其境看东罗马帝国最后 53 天怎么被奥斯曼巨炮轰塌，强烈推荐罗杰·克劳利《1453：君士坦丁堡之战》；想看上一刀三十年战争的全景账本，可啃彼得·威尔逊《三十年战争：欧洲的悲剧》。）",
+                        "📌 支线彩蛋 9 · 补齐最后三百年：拿破仑、工业革命与两次世界大战，为什么没洗掉这三层底牌？",
+                        "1648 年《威斯特伐利亚和约》确立现代主权国家体系之后，欧洲又经历了三百年惊涛骇浪：1789 年法国大革命与拿破仑横扫欧陆（1806 年亲手终结了散装千年的神圣罗马帝国），把“民族国家”的火种撒遍欧洲；工业革命让北部新教圈（英、德）彻底把南部天主教圈甩开身位；一战与二战打光了老欧洲的家底，逼着法德两个打了千年的老冤家握手言和，攒出了今天的欧盟。",
+                        "可你掀开今天欧盟的盖子往里一看——三百年风浪过去，底下露出来的，依然还是咱们前面拆完的那三层底牌。",
+                        "把“血统底盘＋语言软件＋宗教红线”三层叠在一起，除了几个微型国家和边缘地区，全欧洲 40 多个国家基本都在这张表里精准落座了。建议直接收藏，以后看新闻随时对照：",
+                        "这一节是全文最实用的部分。理清了上面这张三层总账，以后再刷国际新闻，直接套下面 5 条规律，瞬间豁然开朗。",
+                        "1. 为什么波兰和俄罗斯同为斯拉夫人，却是千年死敌？往上数都是斯拉夫人、语言同源，但一千多年前就分了家，宗教画了生死线。波兰 966 年就信了天主教、用拉丁字母，自认是“西方基督教的东方盾牌”；俄罗斯 988 年信了东正教、用西里尔字母，自认是“第三罗马”。历史上海权陆权一撞，叠加宗教异端仇恨，死磕千年。旁边的波罗的海人（立陶宛、拉脱维亚）同样如此：虽然紧挨俄罗斯，但历史上早早皈依了天主教和新教，如今成了北约东扩最铁的反俄前线。",
+                        "2. 为什么乌克兰会被活活撕成两半？乌克兰刚好骑在 1054 年东西教会分裂红线上。乌西（利沃夫一带）历史上长期归波兰和奥匈帝国管，说乌克兰语、信天主教/希腊礼天主教，拼命往欧盟和北约钻；乌东和克里米亚说俄语、信东正教，历史上是沙俄底盘。一条现代国界线，硬生生框进了两个文明板块。",
+                        "3. 为什么前南斯拉夫一解体就爆发惨烈内战，塞尔维亚又死活不放手科索沃？克罗地亚人、塞尔维亚人、波斯尼亚人，长相一样、血统一样、连语言都是同一种（塞尔维亚-克罗地亚语）——其实是一种语言，只是用不同的字母写：塞尔维亚用西里尔字母，克罗地亚用拉丁字母。一种语言，两个字母表，背后是两个教会。唯一把他们撕成三个仇敌的，就是宗教：克罗地亚信天主教（倒向德国/欧盟），塞尔维亚信东正教（倒向俄罗斯），波黑穆族信伊斯兰教（奥斯曼米勒特制度的遗产）。至于科索沃，在塞尔维亚人的民族记忆里，1389 年科索沃血战就是他们的“崖山”，科索沃是民族的龙兴圣地；可奥斯曼统治五百年间，大批信伊斯兰教的阿尔巴尼亚人迁了进去，成了当地多数。这颗雷埋了六百年，今天依然拆不掉。",
+                        "4. 为什么欧盟内部一谈钱（欧债危机、援助预算）就吵翻天？表面是穷国富国吵架，底层是日耳曼新教圈（北） vs 拉丁天主教圈（南）的性格撕裂。德国、荷兰、北欧这帮新教国家讲究攒钱、守规矩、恨透了借钱度日；意大利、西班牙、希腊这些南欧国家讲究享受生活、高福利、赤字无所谓。欧债危机时，德国人骂南欧“懒汉”，南欧人骂德国“冷血”，本质是 1517 年宗教改革留下的五百年性格底色。",
+                        "5. 收回来点睛：那支“外星旁支”（匈牙利、芬兰、爱沙尼亚），为什么在欧盟新闻里最抢戏？前面埋的伏笔，现在彻底收回来看——这三国压根不是印欧人，是欧洲地图上仅有的三个乌拉尔语系“外星亲戚”。因为跟周围的日耳曼人、斯拉夫人都不是一家人，他们骨子里都有极强的小国生存危机感，但因为地理位置不同，今天走出了两条截然相反的极端路线：",
+                        "· 南支 · 匈牙利（欧尔班）：公元 895 年马扎尔骑兵像一颗钉子一样死死砸进中欧平原，一刀把西斯拉夫（波捷斯）和南斯拉夫（塞克波黑）彻底隔断。公元 1000 年他们为了活命改信了天主教，但四周全是德国人、斯拉夫人和罗马尼亚人，语言一个字都不通。这种“四面无亲”的孤岛处境，逼出了匈牙利极度务实、绝不站死队的“端水大师”本能——所以今天欧尔班身在欧盟和北约，却敢屡屡否决布鲁塞尔的援乌预算、照买俄罗斯油气、顺手拉中国建厂，谁给实惠跟谁玩。",
+                        "· 北支 · 芬兰 & 爱沙尼亚：同样不是斯拉夫人，也不是日耳曼人，但历史上紧挨着瑞典和德意志，受他们影响改信了新教、用拉丁字母；偏偏家门口就趴着庞大的俄罗斯北极熊。面对同一个生存焦虑，北支选了跟匈牙利完全相反的活法——死死抱紧西方大腿。所以俄乌一开打，保持了几十年中立的芬兰连夜冲进北约，而人口只有一百多万的爱沙尼亚，成了整个欧盟里喊制裁俄罗斯嗓门最响、态度最硬的急先锋。",
+                        "你看，同样一支“外星血脉”，一个在欧盟里当“最滑头的刺头”，两个在欧盟里当“最激进的反俄鹰派”——把这根旁支看懂了，今天欧盟内部一半的扯皮新闻，你一眼就能看透。",
+                        "把血统、语言、宗教这三层窗户纸同时捅破，整部欧洲史的底层账本就彻底清朗了。光听懂还不够，送你三句能直接拿去套新闻的实战口诀：",
+                        {
+                              "type": "embed",
+                              "id": "kanluEuropeMapReligion",
+                              "src": "./embeds/europe-map-embed.html?mode=religion",
+                              "title": "全欧洲宗教断层与1054红线交互地图",
+                              "height": 680
+                        },
+                        "第一句：西边信天主，东边信东正，北边信新教。看地图先看宗教，宗教线基本就是今天的政治站队线。",
+                        "第二句：语言跟着人走，宗教跟着权力走。语言同源的，多半是同一个老祖宗；宗教不同的，多半是历史上被不同帝国管过。",
+                        "第三句：谁跟谁有仇，先看他们信的神是不是一个。波黑、乌克兰、北爱尔兰——几乎所有难解的地方冲突，背后都有宗教断层。",
+                        "说到底，这上千年的欧洲风云，三句话就能彻底盖棺定论：",
+                        "军事上，日耳曼人赢了战场；文化上，罗马人赢了后代；政治上，宗教画下了生死线。",
+                        "（这事儿放哪儿都一样——就像咱们读中国史，也从不查唐太宗有多少鲜卑血统，而是看谁认“华夏衣冠”。）",
+                        "看懂了这张全景演化树，再去回看咱们番外篇里聊过的《神圣罗马帝国》和三十年战争——你就会瞬间明白，为什么查理曼分家留下的那块东法兰克，会在 1517 年宗教改革后变成全欧洲最惨烈的地缘绞肉机，又为什么西班牙的金山会烧光在德意志的泥潭里。",
+                        "历史从不乱出牌。今天的每一条国际新闻，其实早在数百上千年前就写好了草稿。",
+                        "如果当初公元 843 年查理曼的三个孙子没有签下那纸分家契约，如果 1054 年的教堂大门没有轰然关上，今天的欧洲，还会不会在千年之后依然被这些看不见的隐形国界撕扯得焦头烂额？",
+                        "下篇预告：理顺了全欧洲的底层家谱，咱们下一期把镜头拉回四百年前的大明与南美——看看那场烧穿西班牙国库的欧洲大混战，究竟是怎么在两万公里外，把阿根廷和今天的老欧洲一起拖进百年宿命的。",
+                        "军事上，日耳曼人赢了战场； 文化上，罗马人赢了后代； 政治上，宗教画下了生死线。"
+                  ]
+            }
+      ];;
 
-      function applyTheme(mode) {
-        if (mode === 'night') {
-          root.setAttribute('data-theme', 'night');
-          themeLabel.textContent = '旧刊纸';
-          themeMeta.setAttribute('content', '#1B1D1E');
-        } else {
-          root.removeAttribute('data-theme');
-          themeLabel.textContent = '松烟夜读';
-          themeMeta.setAttribute('content', '#F5F1E8');
+    /* ========================================================================
+       1. 微信内置浏览器自动检测逻辑
+       检测 navigator.userAgent 中是否包含 "MicroMessenger"（不区分大小写）。
+       若在微信内打开，自动展示顶部「炭黑 + 炉金」提示条，引导用户在外部浏览器打开。
+       ======================================================================== */
+    function initWechatDetector() {
+      const ua = navigator.userAgent || '';
+      const isWeChat = /MicroMessenger/i.test(ua);
+      if (isWeChat) {
+        const bar = document.getElementById('wechat-tip-bar');
+        const topbar = document.querySelector('.mobile-topbar');
+        if (bar) {
+          bar.classList.add('is-visible');
+          if (topbar && window.innerWidth < 1024) {
+            topbar.style.top = bar.offsetHeight + 'px';
+          }
         }
       }
+    }
 
-      if (saved === 'night' || saved === 'day') {
-        applyTheme(saved);
-      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        applyTheme('night');
-      } else {
-        applyTheme('day');
+    function closeWechatBar() {
+      const bar = document.getElementById('wechat-tip-bar');
+      if (bar) bar.classList.remove('is-visible');
+    }
+
+    function copyCurrentUrl() {
+      copyText(window.location.href, '已复制当前网址，请在浏览器中粘贴打开');
+    }
+
+    /* ========================================================================
+       2. 通用剪贴板复制 (兼容微信 / iFrame 环境，不使用 alert)
+       ======================================================================== */
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2400);
+    }
+
+    function copyText(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || '已复制到剪贴板');
+      } catch (err) {
+        showToast('请手动长按复制：' + text);
       }
+      document.body.removeChild(textarea);
+    }
 
-      toggleBtn.addEventListener('click', function () {
-        var isNight = root.getAttribute('data-theme') === 'night';
-        var next = isNight ? 'day' : 'night';
-        applyTheme(next);
-        try { localStorage.setItem('kanlu_home_theme', next); } catch (e) {}
+    /* ========================================================================
+       3. 公众号二维码破图兜底处理
+       ======================================================================== */
+    function handleQrError(imgEl) {
+      imgEl.style.display = 'none';
+      const fallback = document.getElementById('wechat-qr-fallback');
+      if (fallback) fallback.style.display = 'block';
+    }
+
+    /* ========================================================================
+       4. 移动端侧边栏抽屉控制
+       ======================================================================== */
+    function openSidebar() {
+      document.getElementById('sidebar').classList.add('open');
+      document.getElementById('sidebar-backdrop').classList.add('open');
+    }
+
+    function closeSidebar() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('sidebar-backdrop').classList.remove('open');
+    }
+
+    function handleContactJump(event) {
+      if (window.innerWidth < 1024) {
+        event.preventDefault();
+        openSidebar();
+        setTimeout(() => {
+          const contact = document.getElementById('section-contact');
+          if (contact) contact.scrollIntoView({ behavior: 'smooth' });
+        }, 120);
+      }
+    }
+
+    /* ========================================================================
+       5. 四象限实时筛选与文章目录渲染
+       ======================================================================== */
+    let currentFilter = 'all';
+
+    function updateCounts() {
+      const counts = { all: ARTICLES.length, '局': 0, '人': 0, '物': 0, '境': 0 };
+      ARTICLES.forEach(item => {
+        if (counts[item.quadrant] !== undefined) counts[item.quadrant]++;
       });
 
-      var ua = navigator.userAgent || '';
-      if (/MicroMessenger/i.test(ua)) {
-        var wxTip = document.getElementById('wx-tip');
-        wxTip.classList.add('show');
-        document.getElementById('wx-close').addEventListener('click', function () {
-          wxTip.classList.remove('show');
-        });
+      const totalLabel = document.getElementById('sidebar-total-count');
+      if (totalLabel) totalLabel.textContent = String(counts.all).padStart(2, '0') + ' 篇';
+
+      document.querySelectorAll('[data-count]').forEach(el => {
+        const key = el.getAttribute('data-count');
+        el.textContent = String(counts[key] || 0).padStart(2, '0');
+      });
+    }
+
+    function renderArticles(filter) {
+      const grid = document.getElementById('article-grid');
+      const statusText = document.getElementById('filter-status-text');
+      const resetBtn = document.getElementById('btn-reset-filter');
+
+      const list = filter === 'all'
+        ? ARTICLES
+        : ARTICLES.filter(a => a.quadrant === filter);
+
+      const countStr = String(list.length).padStart(2, '0');
+      statusText.textContent = filter === 'all'
+        ? `当前显示：全部 (${countStr} 篇)`
+        : `当前筛选：「${filter}」象限 (${countStr} 篇)`;
+
+      resetBtn.style.display = filter === 'all' ? 'none' : 'inline';
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div style="padding: 36px; color: var(--ink-muted); font-size: 13px; line-height: 1.8;">文存目录目前为空。以后在 GitHub 点 <code>index.html</code> 右上角铅笔图标，把文章条目贴进 <code>ARTICLES</code> 数组保存即可。</div>`;
+        return;
       }
 
-      var toastTimer = null;
-      var toast = document.getElementById('toast');
-      function showToast(msg) {
-        toast.textContent = msg;
-        toast.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          toast.classList.remove('show');
-        }, 2400);
-      }
+      grid.innerHTML = list.map((article, idx) => `
+        <article class="article-card" onclick="openModal(${article.id})">
+          <div>
+            <div class="article-meta-row">
+              <div class="article-tags">
+                <span class="quad-badge">${article.quadrant}</span>
+                <span class="column-label">${article.column}</span>
+              </div>
+              <span class="article-date">${article.date}</span>
+            </div>
+            <h3 class="article-title">${article.title}</h3>
+            <p class="article-excerpt">${article.excerpt}</p>
+          </div>
+          <div class="article-footer">
+            <span class="article-index">NO. ${String(idx + 1).padStart(2, '0')}</span>
+            <span class="article-readmore">展开阅读 →</span>
+          </div>
+        </article>
+      `).join('');
+    }
 
-      function copyText(text, msg) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            showToast(msg);
-          }).catch(function () {
-            fallbackCopy(text, msg);
-          });
-        } else {
-          fallbackCopy(text, msg);
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('#sidebar-quad-nav .quad-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-filter') === filter);
+      });
+      document.querySelectorAll('#mobile-quad-strip .mobile-quad-pill').forEach(pill => {
+        pill.classList.toggle('active', pill.getAttribute('data-filter') === filter);
+      });
+      renderArticles(filter);
+      closeSidebar();
+    }
+
+    document.querySelectorAll('[data-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setFilter(btn.getAttribute('data-filter'));
+        if (window.innerWidth < 1024) {
+          document.getElementById('section-directory').scrollIntoView({ behavior: 'smooth' });
         }
-      }
+      });
+    });
 
-      function fallbackCopy(text, msg) {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          showToast(msg);
-        } catch (e) {
-          showToast('请手动长按复制：' + text);
-        }
-        document.body.removeChild(ta);
-      }
+    /* ========================================================================
+       6. 《日课志》 60:00 专注倒计时微件
+       ======================================================================== */
+    let remainingSeconds = 60 * 60;
+    let timerId = null;
 
-      var copyBtns = document.querySelectorAll('[data-copy]');
-      for (var i = 0; i < copyBtns.length; i++) {
-        copyBtns[i].addEventListener('click', function () {
-          copyText(this.getAttribute('data-copy'), this.getAttribute('data-msg'));
-        });
+    function formatClock(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateTimerUI() {
+      document.getElementById('timer-display').textContent = formatClock(remainingSeconds);
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('btn-timer-toggle');
+      const status = document.getElementById('timer-status');
+
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+        btn.textContent = '继续计时';
+        btn.classList.remove('is-running');
+        status.textContent = 'PAUSED · 已暂停';
+      } else {
+        if (remainingSeconds <= 0) remainingSeconds = 60 * 60;
+        btn.textContent = '暂停计时';
+        btn.classList.add('is-running');
+        status.textContent = 'FOCUSING · 正在专注阅读';
+        timerId = setInterval(() => {
+          if (remainingSeconds > 0) {
+            remainingSeconds--;
+            updateTimerUI();
+          } else {
+            clearInterval(timerId);
+            timerId = null;
+            btn.textContent = '重新开始';
+            btn.classList.remove('is-running');
+            status.textContent = 'COMPLETED · 今日一小时达成';
+            showToast('恭喜，今日 60 分钟专注阅读已达成');
+          }
+        }, 1000);
       }
-    })();
+    }
+
+    function resetTimer() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+      remainingSeconds = 60 * 60;
+      updateTimerUI();
+      const btn = document.getElementById('btn-timer-toggle');
+      btn.textContent = '开始计时';
+      btn.classList.remove('is-running');
+      document.getElementById('timer-status').textContent = 'READY · 每日一小时专注';
+    }
+
+    function startQuickTimer() {
+      document.getElementById('rikezhi-widget').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (!timerId) toggleTimer();
+    }
+
+    /* ========================================================================
+       7. 读书灵感随手记 (LocalStorage 持久化)
+       ======================================================================== */
+    const NOTES_STORAGE_KEY = 'kanlu_rikezhi_notes_v1';
+
+    function loadNotes() {
+      try {
+        const raw = localStorage.getItem(NOTES_STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {
+        // 忽略隐私模式存储限制
+      }
+      return [
+        { id: 101, text: '读《陶庵梦忆》：好书要放凉了再读，好字要沉住气再写。', time: '示例摘录' }
+      ];
+    }
+
+    function saveNotes(notes) {
+      try {
+        localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(notes));
+      } catch (e) {
+        // 忽略存储限制
+      }
+    }
+
+    let notesData = loadNotes();
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderNotes() {
+      const container = document.getElementById('notes-list');
+      if (!notesData.length) {
+        container.innerHTML = `<div style="font-size:11px; color:var(--ink-faint); padding:6px 0;">暂无本地灵感记录，写下第一句吧。</div>`;
+        return;
+      }
+      container.innerHTML = notesData.map(note => `
+        <div class="note-card">
+          <div>
+            <div>${escapeHtml(note.text)}</div>
+            <div class="note-meta">${note.time}</div>
+          </div>
+          <button type="button" class="btn-note-del" onclick="deleteNote(${note.id})" aria-label="删除笔记">×</button>
+        </div>
+      `).join('');
+    }
+
+    function addNote(event) {
+      event.preventDefault();
+      const input = document.getElementById('note-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const now = new Date();
+      const timeStr = `${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      notesData.unshift({ id: Date.now(), text, time: timeStr });
+      saveNotes(notesData);
+      renderNotes();
+      input.value = '';
+      showToast('已存入本地灵感本');
+    }
+
+    function deleteNote(id) {
+      notesData = notesData.filter(n => n.id !== id);
+      saveNotes(notesData);
+      renderNotes();
+    }
+
+    /* ========================================================================
+       8. 杂志阅读弹窗 (Modal)
+       ======================================================================== */
+    let activeArticle = null;
+
+    function openModal(id) {
+      const article = ARTICLES.find(a => a.id === id);
+      if (!article) return;
+      activeArticle = article;
+
+      document.getElementById('modal-quad').textContent = article.quadrant;
+      document.getElementById('modal-column').textContent = article.column;
+      document.getElementById('modal-date').textContent = article.date;
+      document.getElementById('modal-title').textContent = article.title;
+      document.getElementById('modal-deck').textContent = article.excerpt;
+      document.getElementById('modal-paragraphs').innerHTML = article.paragraphs
+        .map((item, idx) => {
+          if (item && typeof item === 'object' && item.type === 'embed') {
+            const frameId = item.id || ('kanluEmbed_' + idx);
+            const h = item.height || 660;
+            const title = item.title || '交互图鉴';
+            return `<figure data-embed-id="${frameId}" style="margin: 22px 0;">
+              <iframe id="${frameId}" src="${item.src}" title="${title}" loading="lazy" style="width: 100%; height: ${h}px; border: 1px solid rgba(24,26,28,0.16); border-radius: 6px; display: block; background: #F7F5F0;"></iframe>
+            </figure>`;
+          }
+          return `<p>${item}</p>`;
+        })
+        .join('');
+
+      document.getElementById('article-modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('article-modal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('btn-copy-article').addEventListener('click', () => {
+      if (!activeArticle) return;
+      const content = `《${activeArticle.title}》\n${activeArticle.excerpt}\n—— 堪炉数字书房（公众号：堪炉）`;
+      copyText(content, '已复制本文标题与摘要');
+    });
+
+    document.getElementById('article-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'article-modal') closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeSidebar();
+      }
+    });
+
+    /* ========================================================================
+       9. 初始化
+       ======================================================================== */
+    initWechatDetector();
+    updateCounts();
+    renderArticles('all');
+    renderNotes();
   </script>
 </body>
 </html>
